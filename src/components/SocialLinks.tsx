@@ -5,7 +5,7 @@ interface SocialLinksProps {
 }
 
 export function SocialLinks({ variant = "light" }: SocialLinksProps) {
-  const headingColor = variant === "dark" ? "text-cream" : "text-navy";
+  const headingColor = variant === "dark" ? "text-slate-100" : "text-[#0A162E]";
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -20,7 +20,7 @@ export function SocialLinks({ variant = "light" }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={item.label}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm transition-transform duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-navy/30"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm transition-transform duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#C89B3C]/50"
           >
             {item.id === "facebook" && (
               <svg viewBox="0 0 36 36" className="h-9 w-9" aria-hidden="true">

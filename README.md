@@ -5,9 +5,9 @@ Multi-page Next.js App Router website for **Skylark Computer** (Established 2007
 ## Tech Stack
 
 - **Framework**: Next.js 15 (App Router, TypeScript)
-- **Styling**: Tailwind CSS (`#0B1B32` Dark Navy, `#FAF7F2` Warm Cream, `#F06449` Coral)
+- **Styling**: Tailwind CSS (`#0A0F1E` Midnight Obsidian, `#F8FAFC` Porcelain, `#2563EB` Electric Royal Cobalt, `#059669` Emerald Teal)
 - **Validation & Security**: Zod input validation, in-memory IP sliding-window rate limiting, honeypot anti-bot checks, and HTTP security headers (`next.config.ts`)
-- **Icons & Fonts**: Lucide React, Google Fonts (`Outfit`, `Plus Jakarta Sans`, `Inter`)
+- **Icons & Fonts**: Lucide React, Framer Motion, Google Fonts (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`)
 
 ## Getting Started
 

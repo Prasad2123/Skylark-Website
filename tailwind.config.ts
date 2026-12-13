@@ -9,25 +9,48 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#FAF7F2",
+        ivoryCanvas: "#F8F7F4",
+        ivorySoft: "#F1EFEA",
         navy: {
-          DEFAULT: "#0B1B32",
-          light: "#122645",
-          soft: "#183156",
+          abyss: "#060E1F",
+          royal: "#0C1B3A",
+          slate: "#152952",
         },
-        coral: {
-          DEFAULT: "#F06449",
-          hover: "#D95338",
+        gold: {
+          DEFAULT: "#C89B3C",
+          antique: "#A97E24",
+          champagne: "#E8C872",
+          tint: "#FBF6E9",
+          tintBorder: "#E9D7AD",
+          bronze: "#7D5B14",
         },
-        slate: {
-          body: "#4A5568",
+        ink: {
+          DEFAULT: "#0A162E",
+          body: "#3D4B63",
+          muted: "#64748B",
         },
-        borderSoft: "#E6E1D6",
+        borderSoft: "#E3E0D8",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-plus-jakarta)", "system-ui", "sans-serif"],
-        display: ["var(--font-outfit)", "var(--font-plus-jakarta)", "system-ui", "sans-serif"],
+        sans: ["var(--font-plus-jakarta)", "system-ui", "sans-serif"],
+        heading: [
+          "var(--font-outfit)",
+          "var(--font-plus-jakarta)",
+          "system-ui",
+          "sans-serif",
+        ],
+        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        mono: [
+          "var(--font-jetbrains-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
+      },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        "card-hover": "var(--shadow-card-hover)",
+        "dark-card": "var(--shadow-dark-card)",
       },
     },
   },

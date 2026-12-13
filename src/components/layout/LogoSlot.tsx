@@ -43,30 +43,30 @@ export function LogoSlot({ variant = "light" }: LogoSlotProps) {
           className="h-9 w-auto object-contain sm:h-10"
         />
       ) : (
-        <span className="inline-flex min-w-0 items-center gap-2 sm:gap-2.5">
+        <span className="inline-flex min-w-0 items-center gap-2.5">
           <span
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors sm:h-9 sm:w-9 ${
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 ${
               isDark
-                ? "border-cream/20 bg-cream text-[#0B1B32]"
-                : "border-[#0B1B32] bg-[#0B1B32] text-white"
+                ? "border-[#C89B3C]/45 bg-[#0C1B3A] text-[#E8C872] group-hover:border-[#E8C872]"
+                : "border-[#C89B3C]/50 bg-[#0C1B3A] text-[#E8C872] shadow-sm group-hover:bg-[#152952]"
             }`}
           >
             <Terminal className="h-4 w-4 sm:h-5 sm:w-5" />
           </span>
           <span className="flex min-w-0 flex-col leading-tight">
             <span
-              className={`truncate font-heading text-sm font-bold tracking-tight sm:text-base ${
-                isDark ? "text-cream" : "text-[#0B1B32]"
+              className={`truncate font-heading text-sm font-extrabold tracking-tight sm:text-base ${
+                isDark ? "text-white" : "text-[#0A162E]"
               }`}
             >
               Skylark Computer
             </span>
             <span
-              className={`truncate text-[10px] font-medium uppercase tracking-wide sm:text-[11px] ${
-                isDark ? "text-cream/75" : "text-slate-600"
+              className={`truncate font-mono text-[10px] font-medium uppercase tracking-wider ${
+                isDark ? "text-[#E8C872]" : "text-[#7D5B14]"
               }`}
             >
-              Est. 2007 · Pune
+              EST. 2007 // PUNE
             </span>
           </span>
         </span>

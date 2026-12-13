@@ -7,20 +7,20 @@ import { Course } from "@/data/courses";
 interface DownloadSyllabusButtonProps {
   course: Course;
   label?: string;
-  variant?: "coral" | "outline";
+  variant?: "primary" | "outline";
 }
 
 export function DownloadSyllabusButton({
   course,
   label = "Download Course Syllabus",
-  variant = "coral",
+  variant = "primary",
 }: DownloadSyllabusButtonProps) {
   const { openSyllabusModal } = useSyllabusModal();
 
   const buttonClasses =
-    variant === "coral"
-      ? "inline-flex w-full items-center justify-center gap-2 rounded-lg bg-coral px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-coral-hover active:scale-[0.98]"
-      : "inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy bg-white px-5 py-3 text-sm font-semibold text-navy transition-all duration-200 hover:bg-navy hover:text-white active:scale-[0.98]";
+    variant === "primary"
+      ? "btn-navy btn-gold-sheen inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+      : "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#0C1B3A]/25 bg-white px-5 py-3 text-sm font-semibold text-[#0C1B3A] transition-all duration-200 hover:border-[#C89B3C] hover:bg-[#FBF6E9] active:scale-[0.97]";
 
   return (
     <button
@@ -32,9 +32,7 @@ export function DownloadSyllabusButton({
       }}
       className={buttonClasses}
     >
-      <Download
-        className={`h-4 w-4 ${variant === "coral" ? "text-white" : "text-coral"}`}
-      />
+      <Download className="h-4 w-4" />
       {label}
     </button>
   );

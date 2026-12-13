@@ -2,15 +2,44 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AlertCircle, CheckCircle2, ShieldCheck } from "lucide-react";
+import {
+  AlertCircle,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  ShieldCheck,
+} from "lucide-react";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 import { courses } from "@/data/courses";
 import { enquirySchema, requiredEmailSchema } from "@/lib/validation";
 
-const BATCH_MODES = [
-  "Classroom — Morning (8:30 AM – 11:30 AM)",
-  "Classroom — Afternoon (12:00 PM – 3:00 PM)",
-  "Classroom — Evening (6:00 PM – 8:00 PM)",
-  "Hybrid (Live Online + Weekend Nigdi Lab)",
+const COURSE_OPTIONS = courses.map((c) => ({
+  value: c.slug,
+  label: `${c.title} (${c.duration})`,
+  sublabel: `${c.domain} · ${c.shortHighlight}`,
+}));
+
+const BATCH_MODE_OPTIONS = [
+  {
+    value: "Classroom — Morning (8:30 AM – 11:30 AM)",
+    label: "Classroom — Morning (8:30 AM – 11:30 AM)",
+    sublabel: "Weekday Lab Cohort · Nigdi Campus",
+  },
+  {
+    value: "Classroom — Afternoon (12:00 PM – 3:00 PM)",
+    label: "Classroom — Afternoon (12:00 PM – 3:00 PM)",
+    sublabel: "College-Friendly Slot · Nigdi Campus",
+  },
+  {
+    value: "Classroom — Evening (6:00 PM – 8:00 PM)",
+    label: "Classroom — Evening (6:00 PM – 8:00 PM)",
+    sublabel: "Working & Final-Year Slot · Nigdi Campus",
+  },
+  {
+    value: "Hybrid (Live Online + Weekend Nigdi Lab)",
+    label: "Hybrid (Live Online + Weekend Nigdi Lab)",
+    sublabel: "Live Stream + Saturday/Sunday Mentorship",
+  },
 ];
 
 export function StudentRegistrationForm() {
@@ -24,7 +53,7 @@ export function StudentRegistrationForm() {
   const [mobile, setMobile] = useState("");
   const [email, setEmail] = useState("");
   const [selectedCourse, setSelectedCourse] = useState(courses[0]?.slug ?? "");
-  const [batchTiming, setBatchTiming] = useState(BATCH_MODES[0]);
+  const [batchTiming, setBatchTiming] = useState(BATCH_MODE_OPTIONS[0].value);
   const [honeypot, setHoneypot] = useState("");
 
   useEffect(() => {
@@ -94,195 +123,179 @@ export function StudentRegistrationForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E5E0D8] bg-white p-7 sm:p-9">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            No Login Required
+    <div className="overflow-visible rounded-2xl border border-[#E3E0D8] bg-white shadow-card">
+      <div
+        className="h-[3px] w-full rounded-t-2xl bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
+        aria-hidden="true"
+      />
+      <div className="p-6 sm:p-9">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7D5B14]">
+              NO LOGIN REQUIRED
+            </span>
+            <h2 className="mt-1 font-heading text-2xl font-bold text-[#0A162E]">
+              Student Batch Registration
+            </h2>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E9D7AD] bg-[#FBF6E9] px-3 py-1 text-xs font-semibold text-[#7D5B14]">
+            <ShieldCheck className="h-4 w-4 text-[#C89B3C]" />
+            Free Demo Lecture Included
           </span>
-          <h2 className="mt-1 font-heading text-2xl font-bold text-[#0B1B32]">
-            Student Batch Registration
-          </h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-[#0B1B32]">
-          <ShieldCheck className="h-4 w-4 text-slate-600" />
-          Free Demo Lecture Included
-        </span>
-      </div>
-      <p className="mt-2 text-sm text-slate-600">
-        Fill in your details below to reserve your seat for the upcoming batch
-        or request a one-on-one counseling call.
-      </p>
+        <p className="mt-2 text-sm text-[#3D4B63]">
+          Fill in your details below to reserve your seat for the upcoming
+          batch or request a one-on-one counseling call.
+        </p>
 
-      {submitted ? (
-        <div className="mt-7 rounded-xl border border-[#E5E0D8] bg-cream p-7 text-center">
-          <CheckCircle2 className="mx-auto h-11 w-11 text-[#0B1B32]" />
-          <h3 className="mt-3 font-heading text-xl font-bold text-[#0B1B32]">
-            Registration Request Confirmed!
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Thank you,{" "}
-            <span className="font-semibold text-[#0B1B32]">{fullName}</span>.
-            Our Nigdi campus admissions counselor will reach out to{" "}
-            <span className="font-semibold text-[#0B1B32]">{mobile}</span>{" "}
-            regarding{" "}
-            <span className="font-semibold text-[#0B1B32]">
-              {selectedCourseTitle}
-            </span>{" "}
-            ({batchTiming}).
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSubmitted(false);
-              setErrorMsg("");
-              setFullName("");
-              setMobile("");
-              setEmail("");
-              setHoneypot("");
-            }}
-            className="mt-5 rounded-lg bg-[#0B1B32] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#122645]"
-          >
-            Submit Another Registration
-          </button>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="mt-7 space-y-5">
-          <div className="hidden" aria-hidden="true">
-            <label htmlFor="reg-website-url">Website URL</label>
-            <input
-              id="reg-website-url"
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-              value={honeypot}
-              onChange={(e) => setHoneypot(e.target.value)}
-            />
-          </div>
-
-          {errorMsg && (
-            <div className="flex items-start gap-2 rounded-lg border border-coral/40 bg-coral/10 px-4 py-3 text-xs font-medium text-[#0B1B32]">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-coral" />
-              <span>{errorMsg}</span>
-            </div>
-          )}
-
-          <div>
-            <label
-              htmlFor="reg-name"
-              className="block text-xs font-semibold uppercase tracking-wide text-[#0B1B32]"
+        {submitted ? (
+          <div className="mt-7 rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] p-7 text-center">
+            <CheckCircle2 className="mx-auto h-11 w-11 text-[#C89B3C]" />
+            <h3 className="mt-3 font-heading text-xl font-bold text-[#0A162E]">
+              Registration Request Confirmed!
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#3D4B63]">
+              Thank you,{" "}
+              <span className="font-semibold text-[#0A162E]">{fullName}</span>.
+              Our Nigdi campus admissions counselor will reach out to{" "}
+              <span className="font-mono font-semibold text-[#0A162E]">
+                {mobile}
+              </span>{" "}
+              regarding{" "}
+              <span className="font-semibold text-[#0A162E]">
+                {selectedCourseTitle}
+              </span>{" "}
+              ({batchTiming}).
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSubmitted(false);
+                setErrorMsg("");
+                setFullName("");
+                setMobile("");
+                setEmail("");
+                setHoneypot("");
+              }}
+              className="btn-navy mt-5 rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
-              Full Name
-            </label>
-            <input
-              id="reg-name"
-              type="text"
-              required
-              maxLength={80}
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="e.g. Snehal Kulkarni"
-              className="mt-1.5 w-full rounded-lg border border-[#E5E0D8] bg-cream/40 px-4 py-3 text-sm text-[#0B1B32] placeholder:text-slate-400 transition-shadow focus:border-[#0B1B32] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1B32]/20"
-            />
+              Submit Another Registration
+            </button>
           </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="reg-mobile"
-                className="block text-xs font-semibold uppercase tracking-wide text-[#0B1B32]"
-              >
-                10-Digit Mobile Number
-              </label>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="reg-website-url">Website URL</label>
               <input
-                id="reg-mobile"
-                type="tel"
-                required
-                inputMode="numeric"
-                pattern="[6-9][0-9]{9}"
-                maxLength={10}
-                value={mobile}
-                onChange={(e) =>
-                  setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))
-                }
-                placeholder="9822054100"
-                className="mt-1.5 w-full rounded-lg border border-[#E5E0D8] bg-cream/40 px-4 py-3 text-sm text-[#0B1B32] placeholder:text-slate-400 transition-shadow focus:border-[#0B1B32] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1B32]/20"
+                id="reg-website-url"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
               />
             </div>
 
+            {errorMsg && (
+              <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-900">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
+
             <div>
               <label
-                htmlFor="reg-email"
-                className="block text-xs font-semibold uppercase tracking-wide text-[#0B1B32]"
+                htmlFor="reg-name"
+                className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
               >
-                Email Address
+                Full Name
               </label>
               <input
-                id="reg-email"
-                type="email"
+                id="reg-name"
+                type="text"
                 required
-                maxLength={120}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-lg border border-[#E5E0D8] bg-cream/40 px-4 py-3 text-sm text-[#0B1B32] placeholder:text-slate-400 transition-shadow focus:border-[#0B1B32] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1B32]/20"
+                maxLength={80}
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="e.g. Snehal Kulkarni"
+                className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-4 py-3 text-sm text-[#0A162E] placeholder:text-[#64748B] transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
               />
             </div>
-          </div>
 
-          <div>
-            <label
-              htmlFor="reg-course"
-              className="block text-xs font-semibold uppercase tracking-wide text-[#0B1B32]"
-            >
-              Select Course
-            </label>
-            <select
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="reg-mobile"
+                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                >
+                  10-Digit Mobile Number
+                </label>
+                <input
+                  id="reg-mobile"
+                  type="tel"
+                  required
+                  inputMode="numeric"
+                  pattern="[6-9][0-9]{9}"
+                  maxLength={10}
+                  value={mobile}
+                  onChange={(e) =>
+                    setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))
+                  }
+                  placeholder="9822054100"
+                  className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-4 py-3 font-mono text-sm text-[#0A162E] placeholder:text-[#64748B] transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="reg-email"
+                  className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="reg-email"
+                  type="email"
+                  required
+                  maxLength={120}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-4 py-3 text-sm text-[#0A162E] placeholder:text-[#64748B] transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                />
+              </div>
+            </div>
+
+            <CustomSelect
               id="reg-course"
+              label="Select Course"
               value={selectedCourse}
-              onChange={(e) => setSelectedCourse(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#E5E0D8] bg-cream/40 px-4 py-3 text-sm text-[#0B1B32] transition-shadow focus:border-[#0B1B32] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1B32]/20"
-            >
-              {courses.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.title} ({c.duration})
-                </option>
-              ))}
-            </select>
-          </div>
+              onChange={setSelectedCourse}
+              options={COURSE_OPTIONS}
+              leadingIcon={<BookOpen className="h-4 w-4" />}
+            />
 
-          <div>
-            <label
-              htmlFor="reg-timing"
-              className="block text-xs font-semibold uppercase tracking-wide text-[#0B1B32]"
-            >
-              Preferred Mode / Batch Timing
-            </label>
-            <select
+            <CustomSelect
               id="reg-timing"
+              label="Preferred Mode / Batch Timing"
               value={batchTiming}
-              onChange={(e) => setBatchTiming(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#E5E0D8] bg-cream/40 px-4 py-3 text-sm text-[#0B1B32] transition-shadow focus:border-[#0B1B32] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1B32]/20"
-            >
-              {BATCH_MODES.map((mode) => (
-                <option key={mode} value={mode}>
-                  {mode}
-                </option>
-              ))}
-            </select>
-          </div>
+              onChange={setBatchTiming}
+              options={BATCH_MODE_OPTIONS}
+              leadingIcon={<Clock className="h-4 w-4" />}
+            />
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-coral px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-coral-hover active:scale-[0.98] disabled:opacity-60"
-          >
-            {submitting
-              ? "Submitting Registration..."
-              : "Register for Next Batch"}
-          </button>
-        </form>
-      )}
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-navy btn-gold-sheen w-full rounded-xl px-6 py-3.5 text-sm font-semibold disabled:opacity-60"
+            >
+              {submitting
+                ? "Submitting Registration..."
+                : "Register for Next Batch"}
+            </button>
+          </form>
+        )}
+      </div>
     </div>
   );
 }

@@ -4,6 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import {
   ArrowRight,
   BarChart3,
   ChevronDown,
@@ -16,6 +23,7 @@ import {
   Smartphone,
   X,
 } from "lucide-react";
+import { LUXURY_EASE } from "@/components/ui/MotionPrimitives";
 import { courses } from "@/data/courses";
 import { NAV_LINKS } from "@/data/site";
 import { LogoSlot } from "./LogoSlot";
@@ -37,9 +45,17 @@ export function Navbar() {
   const [coursesMenuOpen, setCoursesMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -82,14 +98,13 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-200 ${
-        scrolled ? "shadow-sm" : ""
+      className={`sticky top-0 z-50 w-full border-b border-[#E3E0D8]/80 bg-white/90 backdrop-blur-xl transition-shadow duration-200 ${
+        scrolled ? "shadow-[0_6px_24px_-6px_rgba(6,14,31,0.12)]" : ""
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <LogoSlot variant="light" />
 
-        {/* Desktop Navigation */}
         <nav
           className="hidden items-center gap-7 lg:flex"
           aria-label="Main Navigation"
@@ -112,121 +127,129 @@ export function Navbar() {
                     onClick={() => setCoursesMenuOpen(false)}
                     className={`relative inline-flex items-center gap-1 py-2 text-sm transition-colors ${
                       active
-                        ? "font-bold text-[#0B1B32]"
-                        : "font-medium text-slate-600 hover:text-[#0B1B32]"
+                        ? "font-semibold text-[#0C1B3A]"
+                        : "font-medium text-[#3D4B63] hover:text-[#0C1B3A]"
                     }`}
                   >
                     <span>{link.label}</span>
                     <ChevronDown
                       className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                        coursesMenuOpen ? "rotate-180 text-[#0B1B32]" : ""
+                        coursesMenuOpen ? "rotate-180 text-[#C89B3C]" : ""
                       }`}
                     />
                     {active && (
-                      <span
-                        className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#0B1B32]"
+                      <motion.span
+                        layoutId="nav-active-underline"
+                        transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                        className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-[#C89B3C]"
                         aria-hidden="true"
                       />
                     )}
                   </Link>
 
-                  {/* 2-Column Ledgerflow-Style Hover Mega-Menu with Hover Bridge */}
-                  {coursesMenuOpen && (
-                    <div
-                      className="absolute left-1/2 top-full z-50 w-[680px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3"
-                      onMouseEnter={openCoursesMenu}
-                      onMouseLeave={scheduleCloseCoursesMenu}
-                    >
-                      <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xl">
-                        <div className="grid grid-cols-2 gap-6 p-6">
-                          {/* Left Column: Programming & Core + Database Engineering */}
-                          <div>
-                            <p className="mb-3 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                              Core Programming &amp; Databases
-                            </p>
-                            <div className="space-y-1.5">
-                              {leftColumnCourses.map((course) => {
-                                const Icon =
-                                  COURSE_ICONS[course.slug] ?? Code2;
-                                return (
-                                  <Link
-                                    key={course.slug}
-                                    href={`/courses/${course.slug}`}
-                                    prefetch={true}
-                                    onClick={() => setCoursesMenuOpen(false)}
-                                    className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-50"
-                                  >
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#0B1B32] transition-colors group-hover:bg-[#0B1B32] group-hover:text-white">
-                                      <Icon className="h-4 w-4" />
-                                    </span>
-                                    <span className="min-w-0">
-                                      <span className="block font-heading text-sm font-bold text-[#0B1B32]">
-                                        {course.title}
+                  <AnimatePresence>
+                    {coursesMenuOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: LUXURY_EASE }}
+                        className="absolute left-1/2 top-full z-50 w-[700px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3"
+                        onMouseEnter={openCoursesMenu}
+                        onMouseLeave={scheduleCloseCoursesMenu}
+                      >
+                        <div className="overflow-hidden rounded-2xl border border-[#E3E0D8] bg-white shadow-[0_24px_54px_-12px_rgba(6,14,31,0.2)]">
+                          <div
+                            className="h-[2px] w-full bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
+                            aria-hidden="true"
+                          />
+                          <div className="grid grid-cols-2 gap-6 p-6">
+                            <div>
+                              <p className="mb-3 px-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0C1B3A]">
+                                CORE PROGRAMMING &amp; DATABASES
+                              </p>
+                              <div className="space-y-1">
+                                {leftColumnCourses.map((course) => {
+                                  const Icon =
+                                    COURSE_ICONS[course.slug] ?? Code2;
+                                  return (
+                                    <Link
+                                      key={course.slug}
+                                      href={`/courses/${course.slug}`}
+                                      prefetch={true}
+                                      onClick={() => setCoursesMenuOpen(false)}
+                                      className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#F8F7F4]"
+                                    >
+                                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C] transition-colors group-hover:border-[#0C1B3A] group-hover:bg-[#0C1B3A] group-hover:text-[#E8C872]">
+                                        <Icon className="h-4 w-4" />
                                       </span>
-                                      <span className="mt-0.5 block truncate text-xs text-slate-500">
-                                        {course.shortHighlight}
+                                      <span className="min-w-0">
+                                        <span className="block font-heading text-sm font-bold text-[#0A162E] transition-colors group-hover:text-[#0C1B3A]">
+                                          {course.title}
+                                        </span>
+                                        <span className="mt-0.5 block truncate text-xs text-[#64748B]">
+                                          {course.shortHighlight}
+                                        </span>
                                       </span>
-                                    </span>
-                                  </Link>
-                                );
-                              })}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+
+                            <div>
+                              <p className="mb-3 px-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0C1B3A]">
+                                ANALYTICS, WEB &amp; MOBILE
+                              </p>
+                              <div className="space-y-1">
+                                {rightColumnCourses.map((course) => {
+                                  const Icon =
+                                    COURSE_ICONS[course.slug] ?? Globe;
+                                  return (
+                                    <Link
+                                      key={course.slug}
+                                      href={`/courses/${course.slug}`}
+                                      prefetch={true}
+                                      onClick={() => setCoursesMenuOpen(false)}
+                                      className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#F8F7F4]"
+                                    >
+                                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C] transition-colors group-hover:border-[#0C1B3A] group-hover:bg-[#0C1B3A] group-hover:text-[#E8C872]">
+                                        <Icon className="h-4 w-4" />
+                                      </span>
+                                      <span className="min-w-0">
+                                        <span className="block font-heading text-sm font-bold text-[#0A162E] transition-colors group-hover:text-[#0C1B3A]">
+                                          {course.title}
+                                        </span>
+                                        <span className="mt-0.5 block truncate text-xs text-[#64748B]">
+                                          {course.shortHighlight}
+                                        </span>
+                                      </span>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
                             </div>
                           </div>
 
-                          {/* Right Column: Python & Data Analytics + Web & Mobile */}
-                          <div>
-                            <p className="mb-3 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                              Analytics, Web &amp; Mobile Engineering
+                          <div className="flex items-center justify-between border-t border-[#E3E0D8] bg-[#F8F7F4] px-6 py-3.5">
+                            <p className="text-xs font-medium text-[#3D4B63]">
+                              Hands-on coding labs, soft skills &amp; verified
+                              domain internships
                             </p>
-                            <div className="space-y-1.5">
-                              {rightColumnCourses.map((course) => {
-                                const Icon =
-                                  COURSE_ICONS[course.slug] ?? Globe;
-                                return (
-                                  <Link
-                                    key={course.slug}
-                                    href={`/courses/${course.slug}`}
-                                    prefetch={true}
-                                    onClick={() => setCoursesMenuOpen(false)}
-                                    className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-50"
-                                  >
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-[#0B1B32] transition-colors group-hover:bg-[#0B1B32] group-hover:text-white">
-                                      <Icon className="h-4 w-4" />
-                                    </span>
-                                    <span className="min-w-0">
-                                      <span className="block font-heading text-sm font-bold text-[#0B1B32]">
-                                        {course.title}
-                                      </span>
-                                      <span className="mt-0.5 block truncate text-xs text-slate-500">
-                                        {course.shortHighlight}
-                                      </span>
-                                    </span>
-                                  </Link>
-                                );
-                              })}
-                            </div>
+                            <Link
+                              href="/courses"
+                              prefetch={true}
+                              onClick={() => setCoursesMenuOpen(false)}
+                              className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#0C1B3A] transition-colors hover:text-[#A97E24]"
+                            >
+                              <span>Explore all courses</span>
+                              <ArrowRight className="h-3.5 w-3.5 text-[#C89B3C] transition-transform group-hover:translate-x-0.5" />
+                            </Link>
                           </div>
                         </div>
-
-                        {/* Bottom Footer Strip */}
-                        <div className="flex items-center justify-between border-t border-slate-200/80 bg-cream/70 px-6 py-3.5">
-                          <p className="text-xs font-medium text-slate-600">
-                            Hands-on coding labs, soft skills &amp; verified
-                            domain internships
-                          </p>
-                          <Link
-                            href="/courses"
-                            prefetch={true}
-                            onClick={() => setCoursesMenuOpen(false)}
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[#0B1B32] transition-colors hover:text-coral"
-                          >
-                            Explore all courses
-                            <ArrowRight className="h-3.5 w-3.5" />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             }
@@ -238,14 +261,16 @@ export function Navbar() {
                 prefetch={true}
                 className={`relative py-2 text-sm transition-colors ${
                   active
-                    ? "font-bold text-[#0B1B32]"
-                    : "font-medium text-slate-600 hover:text-[#0B1B32]"
+                    ? "font-semibold text-[#0C1B3A]"
+                    : "font-medium text-[#3D4B63] hover:text-[#0C1B3A]"
                 }`}
               >
                 <span>{link.label}</span>
                 {active && (
-                  <span
-                    className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#0B1B32]"
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                    className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-[#C89B3C]"
                     aria-hidden="true"
                   />
                 )}
@@ -258,17 +283,17 @@ export function Navbar() {
           <Link
             href="/contact#register"
             prefetch={true}
-            className="group inline-flex items-center justify-center gap-2 rounded-xl bg-coral px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-coral-hover hover:shadow-md"
+            className="btn-navy btn-gold-sheen group inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             <span>Register Now</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 text-[#E8C872] transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2.5 text-[#0B1B32] transition-colors hover:bg-slate-50 lg:hidden"
+          className="inline-flex items-center justify-center rounded-xl border border-[#E3E0D8] bg-white p-2.5 text-[#0A162E] transition-colors hover:border-[#C89B3C] hover:bg-[#FBF6E9] lg:hidden"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
         >
@@ -276,9 +301,18 @@ export function Navbar() {
         </button>
       </div>
 
+      {/* Scroll Progress Hairline Bar in Brushed Gold */}
+      {!prefersReduced && (
+        <motion.div
+          style={{ scaleX, transformOrigin: "0% 50%" }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#E8C872]"
+          aria-hidden="true"
+        />
+      )}
+
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden">
+        <div className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-[#E3E0D8] bg-white lg:hidden">
           <nav
             className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
             aria-label="Mobile Navigation"
@@ -296,8 +330,8 @@ export function Navbar() {
                         onClick={() => setMobileOpen(false)}
                         className={`flex-1 rounded-lg px-3 py-2.5 text-sm ${
                           active
-                            ? "font-bold text-[#0B1B32] underline decoration-2 underline-offset-8"
-                            : "font-medium text-slate-700 hover:bg-slate-50"
+                            ? "font-bold text-[#0C1B3A] underline decoration-[#C89B3C] decoration-2 underline-offset-8"
+                            : "font-medium text-[#3D4B63] hover:bg-[#F8F7F4]"
                         }`}
                       >
                         Courses
@@ -307,29 +341,29 @@ export function Navbar() {
                         onClick={() => setMobileCoursesOpen((prev) => !prev)}
                         aria-label="Toggle courses list"
                         aria-expanded={mobileCoursesOpen}
-                        className="rounded-lg p-2.5 text-slate-600 hover:bg-slate-50"
+                        className="rounded-lg p-2.5 text-[#3D4B63] hover:bg-[#F8F7F4]"
                       >
                         <ChevronDown
                           className={`h-4 w-4 transition-transform ${
-                            mobileCoursesOpen ? "rotate-180" : ""
+                            mobileCoursesOpen ? "rotate-180 text-[#C89B3C]" : ""
                           }`}
                         />
                       </button>
                     </div>
                     {mobileCoursesOpen && (
-                      <div className="ml-3 space-y-1 border-l border-slate-200 pl-3 pb-2">
+                      <div className="ml-3 space-y-1 border-l border-[#E9D7AD] pb-2 pl-3">
                         {courses.map((course) => (
                           <Link
                             key={course.slug}
                             href={`/courses/${course.slug}`}
                             prefetch={true}
                             onClick={() => setMobileOpen(false)}
-                            className="block rounded-lg px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0B1B32]"
+                            className="block rounded-lg px-2.5 py-2 text-xs font-medium text-[#3D4B63] hover:bg-[#FBF6E9] hover:text-[#0A162E]"
                           >
-                            <span className="block font-semibold text-[#0B1B32]">
+                            <span className="block font-semibold text-[#0A162E]">
                               {course.title}
                             </span>
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[11px] text-[#64748B]">
                               {course.shortHighlight}
                             </span>
                           </Link>
@@ -348,8 +382,8 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-sm transition-colors ${
                     active
-                      ? "font-bold text-[#0B1B32] underline decoration-2 underline-offset-8"
-                      : "font-medium text-slate-700 hover:bg-slate-50"
+                      ? "font-bold text-[#0C1B3A] underline decoration-[#C89B3C] decoration-2 underline-offset-8"
+                      : "font-medium text-[#3D4B63] hover:bg-[#F8F7F4]"
                   }`}
                 >
                   {link.label}
@@ -360,10 +394,10 @@ export function Navbar() {
               href="/contact#register"
               prefetch={true}
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-coral px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-hover"
+              className="btn-navy btn-gold-sheen mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
             >
               <span>Register Now</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 text-[#E8C872]" />
             </Link>
           </nav>
         </div>

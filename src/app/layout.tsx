@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { FloatingEnquiryButton } from "@/components/layout/FloatingEnquiryButton";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -7,21 +7,24 @@ import { SyllabusModal } from "@/components/modals/SyllabusModal";
 import { SyllabusProvider } from "@/context/SyllabusContext";
 import "./globals.css";
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["600", "700", "800"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-plus-jakarta",
   display: "swap",
 });
 
-const outfit = Outfit({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  weight: ["500", "600"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -46,12 +49,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakarta.variable} ${outfit.variable}`}
+      className={`${outfit.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-cream text-slate-body font-sans">
+      <body className="flex min-h-screen flex-col bg-[#F8F7F4] font-sans text-[#3D4B63]">
         <SyllabusProvider>
           <Navbar />
-          <main className="flex-1 w-full min-w-0">{children}</main>
+          <main className="w-full min-w-0 flex-1">{children}</main>
           <Footer />
           <FloatingEnquiryButton />
           <SyllabusModal />

@@ -9,6 +9,17 @@ export interface CourseModule {
   topics: string[];
 }
 
+export interface CourseProject {
+  title: string;
+  summary: string;
+  tech: string[];
+}
+
+export interface SkillTransformation {
+  before: string;
+  after: string;
+}
+
 export interface Course {
   slug: string;
   title: string;
@@ -21,6 +32,10 @@ export interface Course {
   thumbnailImage: string;
   detailBannerImage: string;
   modules: CourseModule[];
+  skillOutcomes: SkillTransformation[];
+  projects: CourseProject[];
+  tools: string[];
+  careerRoles: string[];
   includesCommunicationSkills: true;
   includesInternshipAndCertificate: true;
   syllabusFileName: string;
@@ -74,6 +89,30 @@ export const courses: Course[] = [
         ],
       },
     ],
+    skillOutcomes: [
+      { before: "Struggling to trace nested loops or recursion", after: "Write dry-run verified algorithmic C++ solutions independently" },
+      { before: "Confused by pointers and dynamic memory leaks", after: "Reason clearly about stack/heap memory, references & STL containers" },
+      { before: "Hesitant in coding tests and viva questions", after: "Articulate time/space trade-offs in MNC technical rounds" },
+    ],
+    projects: [
+      {
+        title: "CLI Student Records & Grade Engine",
+        summary: "Memory-safe pointer and file-backed CRUD system with binary search indexing.",
+        tech: ["C++", "Pointers", "File I/O"],
+      },
+      {
+        title: "STL Algorithm & Sorting Benchmark Tool",
+        summary: "Compare quicksort, mergesort, and STL containers on large input sets.",
+        tech: ["C++ STL", "Vectors", "Algorithms"],
+      },
+      {
+        title: "OOP Banking & Transaction Simulator",
+        summary: "Polymorphic account hierarchy with custom exception handling and audit logs.",
+        tech: ["OOPs", "Inheritance", "C++17"],
+      },
+    ],
+    tools: ["C++17", "GCC / MinGW", "VS Code", "Pointers & Memory", "STL Containers", "Git"],
+    careerRoles: ["Software Engineer Trainee", "Systems Programmer", "Campus Placement Ready", "Competitive Coding Base"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "logic-building-with-cpp-syllabus.pdf",
@@ -118,6 +157,30 @@ export const courses: Course[] = [
         ],
       },
     ],
+    skillOutcomes: [
+      { before: "Knowing Java syntax without OOP architecture clarity", after: "Design clean layered Spring Boot microservices & REST APIs" },
+      { before: "Unsure how databases connect cleanly to Java backends", after: "Persist relational schemas via JDBC, JPA & connection pools" },
+      { before: "Nervous about MNC Java technical interviews", after: "Defend Collections, multithreading & JUnit tests confidently" },
+    ],
+    projects: [
+      {
+        title: "Inventory & Order Management REST API",
+        summary: "Layered Spring Boot microservice with DTO validation, pagination, and MySQL JPA.",
+        tech: ["Spring Boot", "Spring Data JPA", "MySQL"],
+      },
+      {
+        title: "Role-Based Campus Portal Backend",
+        summary: "Multi-role authentication, exception handling, and JUnit integration tests.",
+        tech: ["Java 17", "MVC", "JUnit 5"],
+      },
+      {
+        title: "JDBC Analytics Reporting Utility",
+        summary: "High-throughput batch importer using connection pooling and prepared statements.",
+        tech: ["Core Java", "JDBC", "Maven"],
+      },
+    ],
+    tools: ["Java 17+", "Spring Boot", "Spring Data JPA", "Maven", "MySQL", "Postman", "JUnit"],
+    careerRoles: ["Java Backend Developer", "Software Engineer (MNC)", "Spring Boot Microservices Dev", "Associate Systems Engineer"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "oops-enterprise-java-syllabus.pdf",
@@ -162,6 +225,30 @@ export const courses: Course[] = [
         ],
       },
     ],
+    skillOutcomes: [
+      { before: "Working only with manual spreadsheets", after: "Automate messy CSV/SQL cleaning pipelines in Python & Pandas" },
+      { before: "Building static basic charts without business context", after: "Architect star-schema Power BI & Tableau KPI dashboards with DAX" },
+      { before: "Difficulty explaining metrics to stakeholders", after: "Present executive data stories in mock BI client demos" },
+    ],
+    projects: [
+      {
+        title: "Retail Sales & Margin Executive Suite",
+        summary: "Star-schema Power BI dashboard with time-intelligence DAX and drill-through KPIs.",
+        tech: ["Power BI", "DAX", "Power Query"],
+      },
+      {
+        title: "Customer Churn EDA & Python Pipeline",
+        summary: "Automated Pandas data cleaning, anomaly checks, and cohort retention notebook.",
+        tech: ["Python", "Pandas", "NumPy"],
+      },
+      {
+        title: "Supply Chain Bottleneck Storyboard",
+        summary: "Multi-sheet interactive Tableau workbook with dynamic parameter forecasting.",
+        tech: ["Tableau", "Calculated Fields", "SQL"],
+      },
+    ],
+    tools: ["Python 3", "Pandas", "NumPy", "Power BI", "DAX", "Tableau", "Excel / CSV ETL"],
+    careerRoles: ["Business Intelligence Analyst", "Data Analyst", "Power BI Developer", "Reporting Specialist"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "python-bi-analytics-suite-syllabus.pdf",
@@ -206,6 +293,30 @@ export const courses: Course[] = [
         ],
       },
     ],
+    skillOutcomes: [
+      { before: "Copy-pasting CSS without responsive grid mastery", after: "Craft accessible semantic HTML5, Flexbox, Grid & Tailwind UIs" },
+      { before: "Confused by async JavaScript & React state bugs", after: "Build modular React.js SPAs with clean hooks & REST flows" },
+      { before: "Zero live portfolio projects for recruiters", after: "Ship deployed GitHub web apps reviewed by senior mentors" },
+    ],
+    projects: [
+      {
+        title: "SaaS Task & Team Workspace App",
+        summary: "Responsive React SPA with custom hooks, filterable boards, and REST persistence.",
+        tech: ["React.js", "Tailwind CSS", "REST API"],
+      },
+      {
+        title: "E-Commerce Storefront & Cart Engine",
+        summary: "Dynamic catalog filtering, state persistence, and accessible checkout validation.",
+        tech: ["JavaScript ES6+", "React Router", "HTML5"],
+      },
+      {
+        title: "Developer Portfolio & Case Study Hub",
+        summary: "Responsive grid architecture with clean UI polish and deployment pipeline.",
+        tech: ["CSS Grid", "Flexbox", "Git"],
+      },
+    ],
+    tools: ["HTML5", "CSS3", "Tailwind CSS", "JavaScript ES6+", "React.js", "REST APIs", "Git & GitHub"],
+    careerRoles: ["Frontend Developer", "Full-Stack Web Associate", "React UI Engineer", "Web Application Developer"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "full-stack-web-development-syllabus.pdf",
@@ -250,6 +361,30 @@ export const courses: Course[] = [
         ],
       },
     ],
+    skillOutcomes: [
+      { before: "Unfamiliar with TypeScript strict enterprise patterns", after: "Architect typed standalone Angular modules, guards & interceptors" },
+      { before: "Struggling with async streams & nested callbacks", after: "Compose clean RxJS pipelines and custom reactive form validators" },
+      { before: "No unit testing or enterprise admin UI experience", after: "Deliver Jasmine-tested Angular Material dashboards" },
+    ],
+    projects: [
+      {
+        title: "Enterprise HR & Payroll Admin Console",
+        summary: "Lazy-loaded Angular modules with route guards, interceptors, and Angular Material.",
+        tech: ["Angular", "TypeScript", "Angular Material"],
+      },
+      {
+        title: "Live Search & Reactive Stream Explorer",
+        summary: "Debounced RxJS observable pipelines handling concurrent REST requests cleanly.",
+        tech: ["RxJS", "Observables", "HttpClient"],
+      },
+      {
+        title: "Multi-Step Onboarding Reactive Form",
+        summary: "Typed reactive forms with custom async validators and Jasmine unit specs.",
+        tech: ["Reactive Forms", "Jasmine", "Karma"],
+      },
+    ],
+    tools: ["TypeScript", "Angular", "RxJS", "Angular Material", "Reactive Forms", "Jasmine / Karma"],
+    careerRoles: ["Angular Frontend Engineer", "UI Developer (Enterprise)", "TypeScript SPA Developer", "Associate Software Engineer"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "frontend-engineering-angular-syllabus.pdf",
@@ -294,6 +429,30 @@ export const courses: Course[] = [
         ],
       },
     ],
+    skillOutcomes: [
+      { before: "Only building single-screen tutorial Android layouts", after: "Architect multi-screen Material UI apps with clean Jetpack MVVM" },
+      { before: "Apps crashing on rotation or lacking offline sync", after: "Persist data offline with Room SQLite and sync via Retrofit" },
+      { before: "Unsure how release builds reach Play Console", after: "Sign production AAB bundles and pass QA checklists" },
+    ],
+    projects: [
+      {
+        title: "Offline-First Expense & Budget Tracker",
+        summary: "Room SQLite persistence with MVVM ViewModel, LiveData, and Material charts.",
+        tech: ["Kotlin", "Room DB", "MVVM"],
+      },
+      {
+        title: "Campus Notice & Live Feed App",
+        summary: "Retrofit REST integration, RecyclerView diffing, and background push alerts.",
+        tech: ["Retrofit", "RecyclerView", "Material UI"],
+      },
+      {
+        title: "Play-Ready Utility App Release",
+        summary: "Signed AAB bundle with permission handling, adaptive icons, and crash-free QA.",
+        tech: ["Android Studio", "AAB Signing", "Jetpack"],
+      },
+    ],
+    tools: ["Kotlin / Java", "Android Studio", "Jetpack MVVM", "Room SQLite", "Retrofit", "Material Design"],
+    careerRoles: ["Android App Developer", "Mobile Software Engineer", "Kotlin Developer", "Project Engineer (Mobile)"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "android-app-development-syllabus.pdf",
@@ -338,6 +497,30 @@ export const courses: Course[] = [
         ],
       },
     ],
+    skillOutcomes: [
+      { before: "Relying only on GUI tools for basic SQL queries", after: "Execute 3NF schema modeling & complex joins fluently on MySQL CLI" },
+      { before: "Writing slow queries without understanding indexes", after: "Diagnose bottlenecks with EXPLAIN plans & composite B-Tree indexes" },
+      { before: "Avoiding stored procedures, triggers & transactions", after: "Implement ACID-safe ledger procedures and automated backups" },
+    ],
+    projects: [
+      {
+        title: "Normalized Multi-Vendor E-Commerce Schema",
+        summary: "3NF relational design with cascading foreign keys, triggers, and order audit views.",
+        tech: ["MySQL CLI", "3NF", "Triggers"],
+      },
+      {
+        title: "Slow-Query Diagnosis & Index Tuning Lab",
+        summary: "Composite B-Tree index optimization verified via EXPLAIN execution plans.",
+        tech: ["EXPLAIN", "B-Tree Indexes", "CTEs"],
+      },
+      {
+        title: "ERP Financial Ledger Stored Procedures",
+        summary: "ACID transaction blocks with rollback safety and automated SQL dump backups.",
+        tech: ["Stored Procedures", "ACID", "mysqldump"],
+      },
+    ],
+    tools: ["MySQL CLI", "Relational ER Modeling", "Joins & CTEs", "Window Functions", "EXPLAIN Tuning", "Stored Procedures"],
+    careerRoles: ["Database Analyst", "SQL / Backend Engineer", "BI Data Modeler", "Programmer Analyst"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "database-mastery-mysql-cli-syllabus.pdf",
