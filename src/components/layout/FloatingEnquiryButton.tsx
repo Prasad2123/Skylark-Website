@@ -161,7 +161,7 @@ export function FloatingEnquiryButton() {
       {/* 60-Second Auto-Popup Registration Assistant Card */}
       {mode === "prompt" && (
         <div
-          className="fixed bottom-24 right-6 z-40 w-[calc(100vw-3rem)] max-w-sm rounded-2xl border border-[#E5E0D8] bg-white p-5 shadow-2xl"
+          className="fixed bottom-20 left-4 right-4 z-40 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-2xl border border-[#E5E0D8] bg-white p-5 shadow-2xl sm:bottom-24 sm:left-auto sm:right-6 sm:w-full sm:max-w-sm"
           role="region"
           aria-label="Course enquiry assistant"
         >
@@ -209,7 +209,7 @@ export function FloatingEnquiryButton() {
       {/* Full Quick Registration / Callback Modal Form */}
       {mode === "form" && (
         <div
-          className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-md rounded-2xl border border-[#E5E0D8] bg-white p-6 shadow-2xl"
+          className="fixed bottom-20 left-4 right-4 z-50 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-2xl border border-[#E5E0D8] bg-white p-5 shadow-2xl sm:bottom-24 sm:left-auto sm:right-6 sm:w-full sm:max-w-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="quick-enquiry-title"
@@ -398,7 +398,7 @@ export function FloatingEnquiryButton() {
         onClick={handleToggleButton}
         aria-label={isOpen ? "Close enquiry assistant" : "Open Quick Enquiry"}
         aria-expanded={isOpen}
-        className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+        className={`fixed bottom-4 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14 ${
           isOpen
             ? "bg-[#0B1B32] hover:bg-[#122645] focus:ring-[#0B1B32]"
             : "bg-coral hover:bg-coral-hover focus:ring-coral"

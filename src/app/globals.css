@@ -3,10 +3,17 @@
 @tailwind utilities;
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: #FAF7F2;
     color: #0B1B32;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -18,9 +25,17 @@
     overscroll-behavior-x: none;
   }
 
+  img,
+  svg,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-plus-jakarta), system-ui, sans-serif;
     color: #0B1B32;
+    overflow-wrap: break-word;
   }
 }
 
@@ -99,4 +114,29 @@
 
 .animate-top-progress {
   animation: top-progress 0.9s ease-out infinite;
+}
+
+/* Responsive adjustments for small mobile (320px-639px) & reduced motion */
+@media (max-width: 639px) {
+  .animate-marquee {
+    animation-duration: 32s;
+  }
+
+  .animate-logo-marquee {
+    animation-duration: 20s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-logo-marquee,
+  .animate-hero-enter,
+  .animate-phrase-in,
+  .animate-top-progress {
+    animation: none !important;
+  }
 }

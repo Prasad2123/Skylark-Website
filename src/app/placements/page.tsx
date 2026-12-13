@@ -19,9 +19,9 @@ export default function PlacementsPage() {
     <div className="bg-cream py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Placement Main Hero Card — Unified with Internships Main Card Surface */}
-        <section className="rounded-2xl border border-[#E5E0D8] bg-white p-8 sm:p-10">
+        <section className="rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-10">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
+            <div className="min-w-0 max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B1B32]">
                 <Award className="h-3.5 w-3.5" />
                 Placement &amp; Alumni Outcomes
@@ -36,7 +36,7 @@ export default function PlacementsPage() {
                 students enter technical and HR rounds ready to deliver from day
                 one.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/contact#register"
                   prefetch={true}

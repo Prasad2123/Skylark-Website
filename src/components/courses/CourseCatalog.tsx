@@ -89,7 +89,7 @@ export function CourseCatalog() {
         {/* PW-Style Split Layout */}
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           {/* Left Vertical Sidebar / Mobile Scrollable Pills */}
-          <aside className="lg:col-span-3" aria-label="Course Domains">
+          <aside className="min-w-0 lg:col-span-3" aria-label="Course Domains">
             <div className="rounded-2xl border border-[#E5E0D8] bg-white p-3 lg:sticky lg:top-24">
               <p className="hidden px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-500 lg:block">
                 Course Domains
@@ -134,7 +134,7 @@ export function CourseCatalog() {
           </aside>
 
           {/* Right Panel: Fully Clickable Course Cards */}
-          <div className="lg:col-span-9">
+          <div className="min-w-0 lg:col-span-9">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-medium text-slate-600">
                 Showing{" "}
@@ -215,7 +215,7 @@ export function CourseCatalog() {
                         </span>
                       </div>
 
-                      <div className="flex flex-1 flex-col p-6">
+                      <div className="flex flex-1 flex-col p-5 sm:p-6">
                         <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600">
                           <span className="inline-flex items-center gap-1.5">
                             <Clock className="h-3.5 w-3.5 text-[#0B1B32]" />
@@ -247,7 +247,7 @@ export function CourseCatalog() {
                             </span>
                           </p>
 
-                          <div className="mt-4 flex flex-wrap items-center gap-3">
+                          <div className="mt-4 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                             <Link
                               href={`/courses/${course.slug}`}
                               prefetch={true}

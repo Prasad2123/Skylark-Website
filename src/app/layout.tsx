@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { FloatingEnquiryButton } from "@/components/layout/FloatingEnquiryButton";
 import { Footer } from "@/components/layout/Footer";
@@ -25,6 +25,13 @@ const outfit = Outfit({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   title: "Skylark Computer | Industry-Ready Tech Training Since 2007",
   description:
@@ -44,7 +51,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-cream text-slate-body font-sans">
         <SyllabusProvider>
           <Navbar />
-          <main className="flex-1 w-full">{children}</main>
+          <main className="flex-1 w-full min-w-0">{children}</main>
           <Footer />
           <FloatingEnquiryButton />
           <SyllabusModal />

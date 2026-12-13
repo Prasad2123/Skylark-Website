@@ -133,7 +133,7 @@ export function Navbar() {
                   {/* 2-Column Ledgerflow-Style Hover Mega-Menu with Hover Bridge */}
                   {coursesMenuOpen && (
                     <div
-                      className="absolute left-1/2 top-full z-50 w-[680px] -translate-x-1/2 pt-3"
+                      className="absolute left-1/2 top-full z-50 w-[680px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3"
                       onMouseEnter={openCoursesMenu}
                       onMouseLeave={scheduleCloseCoursesMenu}
                     >
@@ -278,7 +278,7 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white lg:hidden">
+        <div className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden">
           <nav
             className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
             aria-label="Mobile Navigation"

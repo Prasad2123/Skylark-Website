@@ -8,7 +8,7 @@ export function CoreAdvantageStrip() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-2">
           <Reveal>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-cream p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#0B1B32]/25 hover:shadow-lg">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-cream p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#0B1B32]/25 hover:shadow-lg sm:p-8">
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0B1B32] text-white">
                   <Award className="h-6 w-6" />
@@ -45,7 +45,7 @@ export function CoreAdvantageStrip() {
           </Reveal>
 
           <Reveal delayMs={80}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-cream p-8 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#0B1B32]/25 hover:shadow-lg">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-cream p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#0B1B32]/25 hover:shadow-lg sm:p-8">
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0B1B32] text-white">
                   <MessageSquare className="h-6 w-6" />

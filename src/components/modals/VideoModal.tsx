@@ -33,14 +33,14 @@ export function VideoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/80 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-navy/80 p-3 backdrop-blur-[2px] sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="video-player-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl overflow-hidden rounded-2xl border border-borderSoft bg-white shadow-2xl"
+        className="my-auto max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-borderSoft bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-borderSoft px-5 py-4">

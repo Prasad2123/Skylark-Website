@@ -30,7 +30,7 @@ export default function ContactPage() {
 
         <div className="grid items-start gap-8 lg:grid-cols-12">
           {/* Left Column: Clean Spacious Student Registration Form (#register) */}
-          <div id="register" className="scroll-mt-24 lg:col-span-7">
+          <div id="register" className="min-w-0 scroll-mt-24 lg:col-span-7">
             <Suspense
               fallback={
                 <div className="rounded-2xl border border-[#E5E0D8] bg-white p-8 text-sm text-slate-600">
@@ -43,8 +43,8 @@ export default function ContactPage() {
           </div>
 
           {/* Right Column: Elevated Campus Details, Social Links & Map */}
-          <div className="space-y-6 lg:col-span-5">
-            <div className="space-y-4 rounded-2xl border border-[#E5E0D8] bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md sm:p-7">
+          <div className="min-w-0 space-y-6 lg:col-span-5">
+            <div className="space-y-4 rounded-2xl border border-[#E5E0D8] bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-md sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-heading text-xl font-bold text-[#0B1B32]">
                   Skylark Computer, Pune

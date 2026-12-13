@@ -96,7 +96,7 @@ export default async function CourseDetailPage({
 
         {/* High-Resolution Banner + Overview Header */}
         <div className="mt-6 rounded-2xl border border-[#E5E0D8] bg-white">
-          <div className="relative h-60 w-full overflow-hidden rounded-t-2xl sm:h-80">
+          <div className="relative h-64 w-full overflow-hidden rounded-t-2xl sm:h-80">
             <img
               src={course.detailBannerImage}
               alt={course.title}
@@ -106,7 +106,7 @@ export default async function CourseDetailPage({
               className="absolute inset-0 bg-gradient-to-t from-[#0B1B32]/90 via-[#0B1B32]/45 to-transparent"
               aria-hidden="true"
             />
-            <div className="absolute bottom-6 left-6 right-6 text-white sm:bottom-8 sm:left-8 sm:right-8">
+            <div className="absolute bottom-4 left-4 right-4 text-white sm:bottom-8 sm:left-8 sm:right-8">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-block rounded-full bg-white/95 px-3.5 py-1 text-xs font-semibold text-[#0B1B32]">
                   {course.domain}
@@ -124,9 +124,9 @@ export default async function CourseDetailPage({
             </div>
           </div>
 
-          <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
+          <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-start">
             {/* Main Content Column */}
-            <div className="lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8">
               <section aria-labelledby="highlights-heading">
                 <h2
                   id="highlights-heading"
@@ -182,7 +182,7 @@ export default async function CourseDetailPage({
             </div>
 
             {/* Sticky Sidebar Card on Desktop */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-24">
+            <aside className="min-w-0 lg:sticky lg:top-24 lg:col-span-4">
               <div className="space-y-5 rounded-2xl border border-[#E5E0D8] bg-cream p-6">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-600">

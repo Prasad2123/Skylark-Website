@@ -25,7 +25,7 @@ export default function AboutPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Story of Skylark Computer */}
         <section className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E0D8] bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B1B32]">
               Established {SITE_INFO.establishedYear} · Nigdi, Pune
             </span>
@@ -70,7 +70,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg">
               <img
                 src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80"
@@ -92,7 +92,7 @@ export default function AboutPage() {
 
         {/* Mission Statement Banner */}
         <section
-          className="mt-14 rounded-2xl border border-[#E5E0D8] bg-[#0B1B32] px-6 py-10 text-center sm:px-12 sm:py-12"
+          className="mt-14 rounded-2xl border border-[#E5E0D8] bg-[#0B1B32] px-5 py-8 text-center sm:px-12 sm:py-12"
           aria-labelledby="mission-heading"
         >
           <span className="text-xs font-bold uppercase tracking-widest text-slate-300">
@@ -100,7 +100,7 @@ export default function AboutPage() {
           </span>
           <blockquote
             id="mission-heading"
-            className="mx-auto mt-4 max-w-4xl font-heading text-xl font-bold leading-snug text-white sm:text-3xl"
+            className="mx-auto mt-4 max-w-4xl font-heading text-lg font-bold leading-snug text-white sm:text-3xl"
           >
             <Quote className="mx-auto mb-3 h-7 w-7 text-slate-300" />
             &ldquo;We do not only train candidates, we develop skills and

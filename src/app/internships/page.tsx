@@ -26,7 +26,7 @@ export default function InternshipsPage() {
     <div className="bg-cream py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Hero Header */}
-        <section className="rounded-2xl border border-[#E5E0D8] bg-white p-8 sm:p-10">
+        <section className="rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0B1B32]">
@@ -44,7 +44,7 @@ export default function InternshipsPage() {
                 verified internship certificate.
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
               <Link
                 href="/contact#register"
                 prefetch={true}
@@ -110,7 +110,7 @@ export default function InternshipsPage() {
           className="mt-14 grid items-center gap-10 rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-10 lg:grid-cols-12"
           aria-labelledby="certificate-preview-heading"
         >
-          <div className="space-y-4 lg:col-span-5">
+          <div className="min-w-0 space-y-4 lg:col-span-5">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
               Employer-Ready Credential
             </span>
@@ -143,9 +143,9 @@ export default function InternshipsPage() {
             </ul>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border-2 border-[#0B1B32] bg-cream p-3 shadow-sm transition-all duration-300 hover:shadow-lg sm:p-4">
-              <div className="relative overflow-hidden rounded-xl border border-[#E5E0D8] bg-white p-6 sm:p-8">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="rounded-2xl border-2 border-[#0B1B32] bg-cream p-2.5 shadow-sm transition-all duration-300 hover:shadow-lg sm:p-4">
+              <div className="relative overflow-hidden rounded-xl border border-[#E5E0D8] bg-white p-5 sm:p-8">
                 <div
                   className="absolute inset-x-0 top-0 h-2 bg-[#0B1B32]"
                   aria-hidden="true"
@@ -187,7 +187,7 @@ export default function InternshipsPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-3 items-end gap-4 border-t border-[#E5E0D8] pt-5 text-xs">
+                <div className="grid grid-cols-1 items-center gap-4 border-t border-[#E5E0D8] pt-5 text-center text-xs sm:grid-cols-3 sm:items-end sm:text-left">
                   <div>
                     <p className="font-semibold text-[#0B1B32]">March 2026</p>
                     <p className="text-[11px] text-slate-500">Date of Issue</p>
@@ -197,7 +197,7 @@ export default function InternshipsPage() {
                       <Award className="h-6 w-6" />
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="sm:text-right">
                     <p className="font-heading font-bold text-[#0B1B32]">
                       Principal Mentor
                     </p>

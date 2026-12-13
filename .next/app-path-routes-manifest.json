@@ -1,0 +1,13 @@
+{
+  "/api/enquiry/route": "/api/enquiry",
+  "/_not-found/page": "/_not-found",
+  "/api/syllabus-lead/route": "/api/syllabus-lead",
+  "/api/syllabus/[slug]/route": "/api/syllabus/[slug]",
+  "/courses/page": "/courses",
+  "/contact/page": "/contact",
+  "/about/page": "/about",
+  "/page": "/",
+  "/placements/page": "/placements",
+  "/internships/page": "/internships",
+  "/courses/[slug]/page": "/courses/[slug]"
+}

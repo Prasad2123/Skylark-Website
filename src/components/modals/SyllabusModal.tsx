@@ -86,12 +86,12 @@ export function SyllabusModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-navy/70 p-3 backdrop-blur-[2px] sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="global-syllabus-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-borderSoft bg-white p-6 shadow-2xl sm:p-7">
+      <div className="my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-borderSoft bg-white p-5 shadow-2xl sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-[#0B1B32]">
