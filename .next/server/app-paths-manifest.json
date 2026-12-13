@@ -1,8 +1,13 @@
 {
-  "/contact/page": "app/contact/page.js",
-  "/page": "app/page.js",
+  "/api/enquiry/route": "app/api/enquiry/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/syllabus-lead/route": "app/api/syllabus-lead/route.js",
+  "/api/syllabus/[slug]/route": "app/api/syllabus/[slug]/route.js",
+  "/about/page": "app/about/page.js",
+  "/courses/page": "app/courses/page.js",
   "/internships/page": "app/internships/page.js",
   "/placements/page": "app/placements/page.js",
-  "/courses/page": "app/courses/page.js",
+  "/page": "app/page.js",
+  "/contact/page": "app/contact/page.js",
   "/courses/[slug]/page": "app/courses/[slug]/page.js"
 }
