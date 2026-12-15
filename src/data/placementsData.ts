@@ -17,72 +17,72 @@ export interface PlacementPolicyItem {
 
 export const PLACEMENT_PIPELINE_STAGES: PlacementPipelineStage[] = [
   {
-    stage: "STAGE 01",
-    title: "ATS Technical Resume & GitHub Audit",
+    stage: "01",
+    title: "Technical Resume & GitHub Review",
     description:
-      "Craft single-page engineering resumes anchored around verified domain projects, measurable outcomes, and clean GitHub profiles.",
-    deliverable: "Mentor-Reviewed Resume",
+      "Build a clean one-page resume anchored around working domain projects, clear tech stacks, and active GitHub repositories.",
+    deliverable: "Trainer-Checked Resume",
   },
   {
-    stage: "STAGE 02",
+    stage: "02",
     title: "DSA, Logic & SQL Query Drills",
     description:
-      "Practice dry-run tracing, OOP edge cases, and terminal SQL joins modeled directly on TCS, Infosys, and Persistent assessments.",
-    deliverable: "Weekly Timed Assessments",
+      "Solve timed dry-run tracing problems, OOP edge cases, and terminal SQL joins modeled on TCS, Infosys, and Persistent tests.",
+    deliverable: "Weekly Timed Tests",
   },
   {
-    stage: "STAGE 03",
-    title: "1-on-1 Mock Technical Interviews",
+    stage: "03",
+    title: "1-on-1 Mock Technical Panels",
     description:
-      "Face realistic 45-minute technical panels covering live coding, Spring/React architecture, and project defense.",
-    deliverable: "Recorded Feedback Scorecard",
+      "Sit through realistic 45-minute technical interviews covering live coding, Spring or React architecture, and project defense.",
+    deliverable: "Written Feedback Notes",
   },
   {
-    stage: "STAGE 04",
-    title: "HR Etiquette & Offer Readiness",
+    stage: "04",
+    title: "HR Rounds & Interview Readiness",
     description:
-      "Master behavioral answers, corporate communication clarity, and confident role/compensation discussions.",
-    deliverable: "Final HR Panel Clearance",
+      "Practice clear behavioral answers, project challenge stories, and steady communication before actual hiring drives.",
+    deliverable: "Final Panel Clearance",
   },
 ];
 
 export const RECRUITER_ADVANTAGES: RecruiterAdvantage[] = [
   {
-    title: "Pre-Vetted Practical Coding",
+    title: "Checked Practical Coding Habits",
     detail:
-      "Every graduate has completed live lab drills, dry-run tracing, and mentor code audits—never just slide theory.",
+      "Every candidate completes daily lab drills, whiteboard dry-run tracing, and mentor code reviews, not just classroom slides.",
   },
   {
-    title: "Production Project Exposure",
+    title: "Working Project Experience",
     detail:
-      "Candidates arrive fluent in Git workflows, REST APIs, relational schemas, or executive BI dashboards.",
+      "Graduates arrive comfortable with Git workflows, REST APIs, normalized SQL schemas, or Power BI reporting.",
   },
   {
-    title: "Corporate Communication Readiness",
+    title: "Clear Technical Communication",
     detail:
-      "Built-in presentation and mock-interview coaching minimizes onboarding friction for client-facing teams.",
+      "Weekly speaking sessions and mock panels help freshers explain their work calmly to team leads and clients.",
   },
 ];
 
 export const PLACEMENT_POLICIES: PlacementPolicyItem[] = [
   {
-    title: "Unlimited Interview Readiness Alerts",
+    title: "Active Interview & Walk-In Alerts",
     summary:
-      "Registered graduates receive curated off-campus, walk-in, and partner hiring drive notifications across Pune & Pimpri-Chinchwad.",
+      "Registered students receive verified off-campus, walk-in, and partner hiring drive notifications across Pune and Pimpri-Chinchwad.",
   },
   {
-    title: "Mock Panel Retakes Until Confident",
+    title: "Mock Panel Retakes Until Ready",
     summary:
-      "Students can retake technical and HR mock interviews with faculty mentors until weak areas are resolved.",
+      "Students can retake technical and HR mock interviews with faculty trainers until weak topics are fixed.",
   },
   {
-    title: "Resume & Portfolio Refresher Workshops",
+    title: "Ongoing Resume & Alumni Clinics",
     summary:
-      "Ongoing access to resume clinics and alumni Q&A sessions even after completing your primary batch.",
+      "Continued access to resume updates and Saturday alumni Q&A sessions even after completing your primary batch.",
   },
   {
-    title: "Transparent Merit-Based Support",
+    title: "Clear Attendance & Project Standards",
     summary:
-      "Eligibility requires 85%+ lab attendance, completed capstone submission, and participation in mock evaluations.",
+      "Placement referrals require 85%+ lab attendance, a reviewed capstone repository, and completed mock evaluations.",
   },
 ];

@@ -1,6 +1,6 @@
 export const SITE_INFO = {
   name: "Skylark Computer",
-  tagline: "Industry-Ready Tech Training Since 2007",
+  tagline: "Practical Software & Coding Training Since 2007",
   establishedYear: 2007,
   studentsTrained: "10,000+",
   address:
@@ -8,7 +8,7 @@ export const SITE_INFO = {
   phone: "+91 20 2765 4100",
   mobile: "+91 98220 54100",
   email: "admissions@skylarkcomputer.in",
-  hours: "Mon – Sat: 8:30 AM – 8:00 PM",
+  hours: "Mon - Sat: 8:30 AM - 8:00 PM",
 };
 
 export const NAV_LINKS = [

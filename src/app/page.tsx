@@ -10,9 +10,9 @@ import { ReviewsMarquee } from "@/components/home/ReviewsMarquee";
 
 export const metadata: Metadata = {
   title:
-    "Skylark Computer | Industry-Ready Tech Training & Placements Since 2007",
+    "Skylark Computer | Practical Software & Coding Training Since 2007",
   description:
-    "Established in 2007 in Pradhikaran, Nigdi, Pune. Explore industry-aligned coding, Java, Python BI, Web, Android & MySQL courses with domain internships and MNC placement coaching.",
+    "Established in 2007 in Pradhikaran, Nigdi, Pune. Explore practical C++, Java, Python BI, Web, Android, and MySQL CLI courses with domain internships and mock interview preparation.",
 };
 
 export default function HomePage() {

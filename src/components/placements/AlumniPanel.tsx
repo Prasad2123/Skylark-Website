@@ -2,15 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  AlertCircle,
-  BookOpen,
-  CalendarClock,
-  CheckCircle2,
-  GraduationCap,
-  Users,
-  X,
-} from "lucide-react";
+import { CheckCircle2, X } from "lucide-react";
 import {
   StoryDetailData,
   StoryDetailModal,
@@ -32,7 +24,7 @@ const DOMAIN_TABS = [
 const TRACK_OPTIONS = courses.map((c) => ({
   value: c.title,
   label: c.title,
-  sublabel: `${c.domain} · ${c.duration}`,
+  sublabel: `${c.domain} | ${c.duration}`,
 }));
 
 function matchesDomainTab(
@@ -147,40 +139,37 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
 
   return (
     <section
-      className="border-b border-[#E3E0D8] bg-white py-16 sm:py-20"
+      className="border-b border-[#DDDAD2] bg-[#F9F8F5] py-16 sm:py-20"
       aria-labelledby="meet-alumni-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[#E3E0D8] bg-[#F8F7F4] p-6 shadow-card sm:p-8 lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#DDDAD2] pb-8 lg:flex-row lg:items-end">
           <div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-              <Users className="h-4 w-4 text-[#C89B3C]" />
-              INTERACTIVE MENTORSHIP DIRECTORY
-            </span>
+            <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+              02 / ALUMNI DIRECTORY
+            </p>
             <h2
               id="meet-alumni-heading"
-              className="mt-1.5 font-heading text-2xl font-extrabold text-[#0A162E] sm:text-3xl"
+              className="mt-2 font-heading text-2xl font-extrabold text-[#0D172A] sm:text-3xl"
             >
-              Meet Our Placed Alumni
+              Meet Placed Skylark Graduates
             </h2>
-            <p className="mt-1.5 max-w-2xl text-sm text-[#3D4B63]">
-              Filter placed graduates by course domain, click any card to read
-              their full transition story, or register for our monthly alumni
-              Q&amp;A session.
+            <p className="mt-2 max-w-2xl text-sm text-[#334155]">
+              Filter graduates by domain, click any profile to read their full
+              notes, or sign up for our monthly Saturday alumni Q&amp;A session.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="btn-navy btn-gold-sheen inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-center text-sm font-semibold lg:w-auto"
+            className="btn-navy inline-flex w-full shrink-0 items-center justify-center rounded-md px-5 py-3 text-sm font-semibold lg:w-auto"
           >
-            <CalendarClock className="h-4 w-4 text-[#E8C872]" />
             Request Alumni Interaction Session
           </button>
         </div>
 
-        {/* Domain Filter Tabs (Active Tab in Deep Navy with Gold Indicator) */}
+        {/* Domain Filter Tabs */}
         <div className="mt-6 flex flex-wrap items-center gap-2">
           {DOMAIN_TABS.map((tab) => {
             const active = selectedDomain === tab;
@@ -189,30 +178,22 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                 key={tab}
                 type="button"
                 onClick={() => setSelectedDomain(tab)}
-                className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 ${
                   active
-                    ? "text-white"
-                    : "border border-[#E3E0D8] bg-[#F8F7F4] text-[#3D4B63] hover:border-[#C89B3C] hover:text-[#0A162E]"
+                    ? "border-[#0F2040] bg-[#0F2040] text-white"
+                    : "border-[#DDDAD2] bg-white text-[#334155] hover:border-[#B88928] hover:text-[#0D172A]"
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="alumni-domain-pill"
-                    transition={{ duration: 0.22, ease: LUXURY_EASE }}
-                    className="absolute inset-0 rounded-full border border-[#C89B3C]/65 bg-[#0C1B3A]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{tab}</span>
+                {tab}
               </button>
             );
           })}
         </div>
 
-        {/* Alumni Grid */}
+        {/* Alumni Profile Cards */}
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredAlumni.map((person, idx) => (
-            <Reveal key={person.id} delayMs={(idx % 3) * 60}>
+            <Reveal key={person.id} delayMs={(idx % 3) * 40}>
               <article
                 onClick={() =>
                   setActiveStory({
@@ -240,7 +221,7 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                 tabIndex={0}
                 role="button"
                 aria-label={`Read alumni story of ${person.name}`}
-                className="card-editorial relative flex h-full cursor-pointer flex-col justify-between rounded-2xl border-t-2 border-t-[#C89B3C]/65 p-6 transition-all duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
+                className="flex h-full cursor-pointer flex-col justify-between rounded-md border border-[#DDDAD2] border-t-2 border-t-[#B88928] bg-white p-6 transition-colors duration-150 hover:border-[#B88928] focus:outline-none focus:ring-2 focus:ring-[#B88928]"
               >
                 <div>
                   <div className="flex items-center gap-4">
@@ -248,33 +229,29 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                       src={person.portraitImage}
                       alt={person.name}
                       loading="lazy"
-                      className="h-16 w-16 rounded-full border border-[#C89B3C]/40 object-cover shadow-sm"
+                      className="h-14 w-14 rounded-md border border-[#DDDAD2] object-cover"
                     />
                     <div className="min-w-0">
-                      <h3 className="font-heading text-lg font-bold text-[#0A162E]">
+                      <h3 className="font-heading text-lg font-bold text-[#0D172A]">
                         {person.name}
                       </h3>
-                      <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-[#E9D7AD] bg-[#FBF6E9] px-2.5 py-0.5 text-[11px] font-semibold text-[#7D5B14]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                      <p className="mt-0.5 text-xs font-semibold text-[#9E731D]">
                         {person.role} · {person.company}
-                      </span>
-                      <p className="mt-1 font-mono text-[11px] text-[#64748B]">
-                        BATCH {person.batchYear}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] text-[#64748B]">
+                        Batch {person.batchYear}
                       </p>
                     </div>
                   </div>
 
-                  <p className="mt-5 text-sm leading-relaxed text-[#3D4B63]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#334155]">
                     &ldquo;{person.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#F1EFEA] pt-3.5 text-xs font-semibold text-[#0A162E]">
-                  <span className="inline-flex min-w-0 items-center gap-2 pr-2">
-                    <GraduationCap className="h-4 w-4 shrink-0 text-[#C89B3C]" />
-                    <span className="truncate">{person.courseCompleted}</span>
-                  </span>
-                  <span className="shrink-0 font-mono text-[11px] font-semibold text-[#7D5B14]">
+                <div className="mt-5 flex items-center justify-between border-t border-[#DDDAD2] pt-3.5 text-xs font-medium text-[#334155]">
+                  <span className="truncate pr-2">{person.courseCompleted}</span>
+                  <span className="shrink-0 font-mono text-[11px] font-bold text-[#0F2040]">
                     READ →
                   </span>
                 </div>
@@ -297,38 +274,34 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#060E1F]/70 p-3 backdrop-blur-sm sm:p-4"
+            transition={{ duration: 0.15 }}
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0A1628]/75 p-3 sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="alumni-modal-title"
             onClick={closeModal}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.22, ease: LUXURY_EASE }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.18, ease: LUXURY_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E3E0D8] bg-white shadow-2xl"
+              className="my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-md border border-[#DDDAD2] border-t-[3px] border-t-[#B88928] bg-white shadow-[0_20px_44px_-12px_rgba(10,22,40,0.3)]"
             >
-              <div
-                className="h-[3px] w-full bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
-                aria-hidden="true"
-              />
               <div className="p-5 sm:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="inline-block rounded-full border border-[#E9D7AD] bg-[#FBF6E9] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7D5B14]">
-                      LIVE ALUMNI Q&amp;A
-                    </span>
+                    <p className="border-l-2 border-[#B88928] pl-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+                      SATURDAY ALUMNI Q&amp;A
+                    </p>
                     <h2
                       id="alumni-modal-title"
-                      className="mt-2 font-heading text-xl font-bold text-[#0A162E]"
+                      className="mt-2 font-heading text-xl font-bold text-[#0D172A]"
                     >
                       Request Mentorship Session
                     </h2>
-                    <p className="mt-1 text-xs text-[#3D4B63]">
+                    <p className="mt-1 text-xs text-[#334155]">
                       Join our upcoming Saturday alumni interaction at Nigdi
                       campus or online.
                     </p>
@@ -337,30 +310,29 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                     type="button"
                     onClick={closeModal}
                     aria-label="Close mentorship modal"
-                    className="rounded-lg p-1.5 text-[#64748B] transition-colors hover:bg-[#F8F7F4] hover:text-[#0A162E]"
+                    className="rounded p-1.5 text-[#64748B] transition-colors hover:bg-[#F1EFEA] hover:text-[#0D172A]"
                   >
                     <X className="h-5 w-5" />
                   </button>
                 </div>
 
                 {submitted ? (
-                  <div className="mt-6 rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] p-5 text-center">
-                    <CheckCircle2 className="mx-auto h-10 w-10 text-[#C89B3C]" />
-                    <h3 className="mt-3 font-heading text-lg font-bold text-[#0A162E]">
-                      Mentorship Seat Reserved!
+                  <div className="mt-6 rounded-md border border-[#DDDAD2] bg-[#F9F8F5] p-5 text-center">
+                    <CheckCircle2 className="mx-auto h-9 w-9 text-[#B88928]" />
+                    <h3 className="mt-3 font-heading text-lg font-bold text-[#0D172A]">
+                      Seat Reserved
                     </h3>
-                    <p className="mt-1 text-sm text-[#3D4B63]">
+                    <p className="mt-1 text-sm text-[#334155]">
                       Thank you,{" "}
-                      <span className="font-semibold text-[#0A162E]">
+                      <span className="font-semibold text-[#0D172A]">
                         {fullName}
                       </span>
-                      . We&apos;ve registered you for the next alumni Q&amp;A
-                      session on{" "}
-                      <span className="font-semibold text-[#0A162E]">
+                      . We registered you for the next alumni Q&amp;A session on{" "}
+                      <span className="font-semibold text-[#0D172A]">
                         {preferredTrack}
                       </span>{" "}
-                      and will send details to{" "}
-                      <span className="font-mono font-semibold text-[#0A162E]">
+                      and will confirm details on{" "}
+                      <span className="font-mono font-semibold text-[#0D172A]">
                         {mobile}
                       </span>
                       .
@@ -368,7 +340,7 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                     <button
                       type="button"
                       onClick={closeModal}
-                      className="btn-navy mt-4 rounded-xl px-5 py-2.5 text-sm font-semibold"
+                      className="btn-navy mt-4 rounded-md px-5 py-2.5 text-sm font-semibold"
                     >
                       Done
                     </button>
@@ -388,16 +360,15 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                     </div>
 
                     {errorMsg && (
-                      <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-900">
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                        <span>{errorMsg}</span>
+                      <div className="rounded-md border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-900">
+                        {errorMsg}
                       </div>
                     )}
 
                     <div>
                       <label
                         htmlFor="alm-name"
-                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                       >
                         Full Name
                       </label>
@@ -409,14 +380,14 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Pranav Joshi"
-                        className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#0A162E] transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                        className="mt-1.5 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2.5 text-sm text-[#0D172A] transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="alm-mobile"
-                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                       >
                         10-Digit Mobile Number
                       </label>
@@ -434,14 +405,14 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                           )
                         }
                         placeholder="9822054100"
-                        className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2.5 font-mono text-sm text-[#0A162E] transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                        className="mt-1.5 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2.5 font-mono text-sm text-[#0D172A] transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="alm-email"
-                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                       >
                         Email Address
                       </label>
@@ -453,7 +424,7 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#0A162E] transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                        className="mt-1.5 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2.5 text-sm text-[#0D172A] transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                       />
                     </div>
 
@@ -463,13 +434,12 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                       value={preferredTrack}
                       onChange={setPreferredTrack}
                       options={TRACK_OPTIONS}
-                      leadingIcon={<BookOpen className="h-4 w-4" />}
                     />
 
                     <div>
                       <label
                         htmlFor="alm-question"
-                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                       >
                         Questions for Alumni (Optional)
                       </label>
@@ -480,14 +450,14 @@ export function AlumniPanel({ alumniList }: { alumniList: AlumniProfile[] }) {
                         value={question}
                         onChange={(e) => setQuestion(e.target.value)}
                         placeholder="Interview rounds, project tips, career switch..."
-                        className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2 text-sm text-[#0A162E] transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                        className="mt-1.5 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2 text-sm text-[#0D172A] transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-navy btn-gold-sheen w-full rounded-xl px-5 py-3 text-sm font-semibold disabled:opacity-60"
+                      className="btn-navy w-full rounded-md px-5 py-3 text-sm font-semibold disabled:opacity-60"
                     >
                       {submitting
                         ? "Reserving Seat..."

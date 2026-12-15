@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Layers } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 
 interface TechItem {
@@ -15,86 +14,86 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "C++",
     category: "Core & Backend",
-    proficiency: "Mastery Level",
-    useCase: "Pointers, memory layout, STL & dry-run problem solving",
+    proficiency: "Logic Foundation",
+    useCase: "Pointers, stack/heap layout, STL, and dry-run problem solving",
   },
   {
     name: "Core Java",
     category: "Core & Backend",
-    proficiency: "Production Grade",
-    useCase: "OOP design, Collections, Multithreading & JDBC connectivity",
+    proficiency: "Production Base",
+    useCase: "OOP architecture, Collections, Multithreading, and JDBC",
   },
   {
     name: "Spring",
     category: "Core & Backend",
     proficiency: "Enterprise Core",
-    useCase: "Dependency injection, IoC containers & layered beans",
+    useCase: "Dependency injection, IoC containers, and layered beans",
   },
   {
     name: "Spring Boot",
     category: "Core & Backend",
-    proficiency: "Industry Standard",
-    useCase: "REST APIs, Spring Data JPA & scalable microservices",
+    proficiency: "Backend Standard",
+    useCase: "REST APIs, Spring Data JPA, validation, and services",
   },
   {
     name: "Python",
     category: "Data & BI",
     proficiency: "Applied Analytics",
-    useCase: "Data cleaning, NumPy/Pandas pipelines & automation scripts",
+    useCase: "Data cleaning, NumPy/Pandas pipelines, and automation scripts",
   },
   {
     name: "Power BI",
     category: "Data & BI",
     proficiency: "BI Reporting",
-    useCase: "Power Query ETL, Star Schema modeling & DAX KPI measures",
+    useCase: "Power Query ETL, star schema modeling, and DAX KPI measures",
   },
   {
     name: "Tableau",
     category: "Data & BI",
-    proficiency: "Visual Stories",
-    useCase: "Interactive executive dashboards & regional trend maps",
+    proficiency: "Visual Reporting",
+    useCase: "Interactive executive workbooks and regional trend sheets",
   },
   {
     name: "HTML5 / CSS3",
     category: "Web & Mobile",
     proficiency: "Responsive UI",
-    useCase: "Semantic layout, Flexbox, Grid & mobile-first breakpoints",
+    useCase: "Semantic markup, Flexbox, CSS Grid, and responsive layouts",
   },
   {
     name: "JavaScript",
     category: "Web & Mobile",
-    proficiency: "ES6+ Deep Dive",
-    useCase: "Async/Await, DOM state, Closures & REST API integration",
+    proficiency: "ES6+ Core",
+    useCase: "Async/Await, DOM state, closures, and Fetch API flows",
   },
   {
     name: "React.js",
     category: "Web & Mobile",
-    proficiency: "Full-Stack UI",
-    useCase: "Hooks, component architecture & single-page web apps",
+    proficiency: "Frontend UI",
+    useCase: "Hooks, component composition, routing, and state handling",
   },
   {
     name: "Angular",
     category: "Web & Mobile",
     proficiency: "Enterprise SPA",
-    useCase: "TypeScript modules, RxJS streams & reactive forms",
+    useCase: "TypeScript modules, RxJS observables, and reactive forms",
   },
   {
     name: "Android SDK",
     category: "Web & Mobile",
     proficiency: "Native Mobile",
-    useCase: "Activities, RecyclerView, Room/SQLite & Retrofit APIs",
+    useCase: "Activities, RecyclerView, Room/SQLite, and Retrofit APIs",
   },
   {
     name: "MySQL CLI",
     category: "Database & Tools",
     proficiency: "Terminal Mastery",
-    useCase: "Schema normalization, complex joins, views & query tuning",
+    useCase: "3NF normalization, multi-table joins, views, and EXPLAIN tuning",
   },
   {
     name: "Git & GitHub",
     category: "Database & Tools",
     proficiency: "Daily Workflow",
-    useCase: "Branching, pull requests, code reviews & portfolio releases",
+    useCase: "Branching, pull requests, trainer reviews, and project history",
   },
 ];
 
@@ -109,7 +108,6 @@ const CATEGORIES = [
 export function TechMatrix() {
   const [activeCat, setActiveCat] =
     useState<(typeof CATEGORIES)[number]>("All Stack");
-  const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
   const items =
     activeCat === "All Stack"
@@ -117,21 +115,20 @@ export function TechMatrix() {
       : TECH_ITEMS.filter((item) => item.category === activeCat);
 
   return (
-    <section className="border-b border-[#E3E0D8] bg-[#F8F7F4] py-16 sm:py-20">
+    <section className="border-b border-[#DDDAD2] bg-[#F1EFEA] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-                <Layers className="h-3.5 w-3.5 text-[#C89B3C]" />
-                TECHNOLOGY STACK MATRIX
-              </span>
-              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0A162E] sm:text-3xl">
-                14 Core Technologies Mastered Across Skylark
+              <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+                03 / TECHNOLOGIES COVERED
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0D172A] sm:text-3xl">
+                14 Languages, Frameworks &amp; Tools Taught in Lab
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#3D4B63] sm:text-base">
-                Hover or tap any stack card to view its proficiency standard
-                and real-world engineering use case.
+              <p className="mt-2 max-w-2xl text-sm text-[#334155] sm:text-base">
+                Filter by category to inspect the exact tools students practice
+                on campus machines.
               </p>
             </div>
 
@@ -143,10 +140,10 @@ export function TechMatrix() {
                     key={category}
                     type="button"
                     onClick={() => setActiveCat(category)}
-                    className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
+                    className={`rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 ${
                       active
-                        ? "border-[#C89B3C]/60 bg-[#0C1B3A] text-white"
-                        : "border-[#E3E0D8] bg-white text-[#3D4B63] hover:border-[#C89B3C] hover:text-[#0A162E]"
+                        ? "border-[#0F2040] bg-[#0F2040] text-white"
+                        : "border-[#DDDAD2] bg-white text-[#334155] hover:border-[#B88928] hover:text-[#0D172A]"
                     }`}
                   >
                     {category}
@@ -157,56 +154,32 @@ export function TechMatrix() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((tech, idx) => {
-            const isActive = hoveredTech === tech.name;
-            return (
-              <Reveal key={tech.name} delayMs={(idx % 4) * 35}>
-                <div
-                  onMouseEnter={() => setHoveredTech(tech.name)}
-                  onMouseLeave={() => setHoveredTech(null)}
-                  onClick={() =>
-                    setHoveredTech((prev) =>
-                      prev === tech.name ? null : tech.name
-                    )
-                  }
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setHoveredTech((prev) =>
-                        prev === tech.name ? null : tech.name
-                      );
-                    }
-                  }}
-                  className={`card-editorial flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5 transition-all ${
-                    isActive
-                      ? "border-[#C89B3C] ring-2 ring-[#C89B3C]/20"
-                      : ""
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-heading text-lg font-bold text-[#0A162E]">
-                        {tech.name}
-                      </h3>
-                      <span className="rounded-md border border-[#E9D7AD] bg-[#FBF6E9] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7D5B14]">
-                        {tech.proficiency}
-                      </span>
-                    </div>
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                      {tech.category}
-                    </p>
+        <div className="mt-8 overflow-hidden rounded-md border border-[#DDDAD2] bg-white">
+          <div className="grid divide-y divide-[#DDDAD2] sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((tech) => (
+              <div
+                key={tech.name}
+                className="flex flex-col justify-between border-[#DDDAD2] p-5 sm:border-r"
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-heading text-lg font-bold text-[#0D172A]">
+                      {tech.name}
+                    </h3>
+                    <span className="font-mono text-[11px] font-semibold text-[#9E731D]">
+                      {tech.proficiency}
+                    </span>
                   </div>
-
-                  <p className="mt-4 border-t border-[#F1EFEA] pt-3 text-xs leading-relaxed text-[#3D4B63]">
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#64748B]">
+                    {tech.category}
+                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-[#334155]">
                     {tech.useCase}
                   </p>
                 </div>
-              </Reveal>
-            );
-          })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

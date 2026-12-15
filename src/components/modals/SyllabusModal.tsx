@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, CheckCircle2, Download, Lock, X } from "lucide-react";
+import { CheckCircle2, Download, X } from "lucide-react";
 import { LUXURY_EASE } from "@/components/ui/MotionPrimitives";
 import {
   triggerSyllabusFileDownload,
@@ -70,7 +70,7 @@ export function SyllabusModal() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         setErrorMsg(
-          data.error ?? "Unable to unlock syllabus. Please try again."
+          data.error ?? "Unable to prepare syllabus. Please try again."
         );
         return;
       }
@@ -79,7 +79,7 @@ export function SyllabusModal() {
       setDownloadedNow(true);
       triggerSyllabusFileDownload(activeCourse.slug);
     } catch {
-      setErrorMsg("Network error while unlocking syllabus. Please try again.");
+      setErrorMsg("Network error while preparing syllabus. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -92,66 +92,60 @@ export function SyllabusModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#060E1F]/70 p-3 backdrop-blur-sm sm:p-4"
+          transition={{ duration: 0.15 }}
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0A1628]/75 p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="global-syllabus-modal-title"
           onClick={handleClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.22, ease: LUXURY_EASE }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.18, ease: LUXURY_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E3E0D8] bg-white shadow-2xl"
+            className="my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-md border border-[#DDDAD2] border-t-[3px] border-t-[#B88928] bg-white shadow-[0_20px_44px_-12px_rgba(10,22,40,0.3)]"
           >
-            <div
-              className="h-[3px] w-full bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
-              aria-hidden="true"
-            />
             <div className="p-5 sm:p-7">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E9D7AD] bg-[#FBF6E9] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7D5B14]">
-                    <Lock className="h-3 w-3 text-[#C89B3C]" />
+                  <p className="border-l-2 border-[#B88928] pl-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
                     COURSE SYLLABUS PDF
-                  </span>
+                  </p>
                   <h2
                     id="global-syllabus-modal-title"
-                    className="mt-2.5 font-heading text-xl font-bold text-[#0A162E]"
+                    className="mt-2 font-heading text-xl font-bold text-[#0D172A]"
                   >
                     {activeCourse.title}
                   </h2>
-                  <p className="mt-1 font-mono text-xs font-medium text-[#64748B]">
-                    {activeCourse.domain} ·{" "}
-                    {activeCourse.duration.toUpperCase()}
+                  <p className="mt-1 font-mono text-xs text-[#64748B]">
+                    {activeCourse.domain} | {activeCourse.duration}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleClose}
                   aria-label="Close syllabus modal"
-                  className="rounded-lg p-1.5 text-[#64748B] transition-colors hover:bg-[#F8F7F4] hover:text-[#0A162E]"
+                  className="rounded p-1.5 text-[#64748B] transition-colors hover:bg-[#F1EFEA] hover:text-[#0D172A]"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {showUnlockedView ? (
-                <div className="mt-6 rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] p-5 text-center">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#C89B3C]" />
-                  <h3 className="mt-3 font-heading text-lg font-bold text-[#0A162E]">
+                <div className="mt-6 rounded-md border border-[#DDDAD2] bg-[#F9F8F5] p-5 text-center">
+                  <CheckCircle2 className="mx-auto h-9 w-9 text-[#B88928]" />
+                  <h3 className="mt-3 font-heading text-lg font-bold text-[#0D172A]">
                     Syllabus Ready &amp; Downloading
                   </h3>
-                  <p className="mt-1.5 text-sm text-[#3D4B63]">
+                  <p className="mt-1.5 text-sm text-[#334155]">
                     Your PDF syllabus for{" "}
-                    <span className="font-semibold text-[#0A162E]">
+                    <span className="font-semibold text-[#0D172A]">
                       {activeCourse.title}
                     </span>{" "}
-                    has started downloading. You can now download any
-                    additional course syllabus in this session.
+                    has started downloading. You can download any additional
+                    course syllabus during this session.
                   </p>
                   <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
                     <button
@@ -159,15 +153,15 @@ export function SyllabusModal() {
                       onClick={() =>
                         triggerSyllabusFileDownload(activeCourse.slug)
                       }
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#0C1B3A]/25 bg-white px-4 py-2 text-sm font-semibold text-[#0C1B3A] transition-colors hover:border-[#C89B3C] hover:bg-[#FBF6E9]"
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#DDDAD2] bg-white px-4 py-2 text-sm font-semibold text-[#0F2040] transition-colors hover:border-[#B88928]"
                     >
-                      <Download className="h-4 w-4 text-[#C89B3C]" />
+                      <Download className="h-4 w-4 text-[#B88928]" />
                       Download Again
                     </button>
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="btn-navy btn-gold-sheen inline-flex items-center justify-center rounded-xl px-5 py-2 text-sm font-semibold"
+                      className="btn-navy inline-flex items-center justify-center rounded-md px-5 py-2 text-sm font-semibold"
                     >
                       Done
                     </button>
@@ -175,8 +169,8 @@ export function SyllabusModal() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                  <p className="text-sm text-[#3D4B63]">
-                    Enter your details once to unlock and download the complete
+                  <p className="text-sm text-[#334155]">
+                    Enter your details once to download the complete
                     module-by-module PDF syllabus for this session.
                   </p>
 
@@ -193,16 +187,15 @@ export function SyllabusModal() {
                   </div>
 
                   {errorMsg && (
-                    <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-900">
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                      <span>{errorMsg}</span>
+                    <div className="rounded-md border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-900">
+                      {errorMsg}
                     </div>
                   )}
 
                   <div>
                     <label
                       htmlFor="syl-name"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                     >
                       Full Name *
                     </label>
@@ -214,14 +207,14 @@ export function SyllabusModal() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Rohan Patil"
-                      className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#0A162E] placeholder:text-[#64748B]/60 transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                      className="mt-1.5 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2.5 text-sm text-[#0D172A] placeholder:text-[#64748B]/70 transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="syl-mobile"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                     >
                       10-Digit Mobile Number *
                     </label>
@@ -237,14 +230,14 @@ export function SyllabusModal() {
                         setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))
                       }
                       placeholder="9822054100"
-                      className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2.5 font-mono text-sm text-[#0A162E] placeholder:text-[#64748B]/60 transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                      className="mt-1.5 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2.5 font-mono text-sm text-[#0D172A] placeholder:text-[#64748B]/70 transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="syl-email"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                     >
                       Email Address (Optional)
                     </label>
@@ -255,19 +248,19 @@ export function SyllabusModal() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-1.5 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#0A162E] placeholder:text-[#64748B]/60 transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                      className="mt-1.5 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2.5 text-sm text-[#0D172A] placeholder:text-[#64748B]/70 transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn-navy btn-gold-sheen inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold disabled:opacity-60"
+                    className="btn-navy inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold disabled:opacity-60"
                   >
-                    <Download className="h-4 w-4 text-[#E8C872]" />
+                    <Download className="h-4 w-4 text-[#E5C36E]" />
                     {submitting
-                      ? "Unlocking Syllabus..."
-                      : "Unlock & Download PDF"}
+                      ? "Preparing Syllabus..."
+                      : "Download Syllabus PDF"}
                   </button>
                 </form>
               )}

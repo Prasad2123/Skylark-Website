@@ -17,9 +17,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Skylark Computer | Industry-Ready Tech Training Since 2007",
+  title: "Skylark Computer | Practical Programming & Software Training Since 2007",
   description:
-    "Established in 2007 in Nigdi, Pune. 10,000+ students trained and placed in top MNCs with industry-exposed trainers, domain internships, and communication coaching.",
+    "Established in 2007 in Pradhikaran, Nigdi, Pune. 10,000+ students trained in C++, Java, Python BI, Web, Android, and MySQL CLI with mock interviews and domain internships.",
 };
 
 export default function RootLayout({
@@ -29,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-[#F8F7F4] font-sans text-[#3D4B63]">
+      <body className="flex min-h-screen flex-col bg-[#F9F8F5] font-sans text-[#334155]">
         <SyllabusProvider>
           <Navbar />
           <main className="w-full min-w-0 flex-1">{children}</main>

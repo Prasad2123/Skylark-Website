@@ -1,4 +1,3 @@
-import { FolderGit2, GitBranch } from "lucide-react";
 import { CourseProject } from "@/data/courses";
 
 export function CapstoneProjects({
@@ -10,55 +9,41 @@ export function CapstoneProjects({
     <section className="mt-10" aria-labelledby="projects-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-            <FolderGit2 className="h-3.5 w-3.5 text-[#C89B3C]" />
-            PORTFOLIO &amp; CAPSTONE DELIVERABLES
-          </span>
+          <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+            CAPSTONE PROJECTS
+          </p>
           <h2
             id="projects-heading"
-            className="mt-1 font-heading text-xl font-bold text-[#0A162E]"
+            className="mt-2 font-heading text-xl font-bold text-[#0D172A]"
           >
-            What You Will Build
+            What You Will Code From Scratch
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#64748B]">
-          <GitBranch className="h-3.5 w-3.5 text-[#C89B3C]" />
-          GITHUB PORTFOLIO READY
+        <span className="font-mono text-[11px] font-semibold text-[#64748B]">
+          GitHub Repository Included
         </span>
       </div>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+      <div className="mt-4 grid divide-y divide-[#DDDAD2] rounded-md border border-[#DDDAD2] bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {projects.map((project, idx) => (
           <article
             key={project.title}
-            className="card-editorial flex flex-col justify-between rounded-2xl border-t-2 border-t-[#C89B3C]/65 p-5"
+            className="flex flex-col justify-between p-5"
           >
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold text-[#0C1B3A]">
-                  PROJECT 0{idx + 1}
-                </span>
-                <span className="rounded border border-[#E9D7AD] bg-[#FBF6E9] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7D5B14]">
-                  VERIFIED BUILD
-                </span>
-              </div>
-              <h3 className="mt-2 font-heading text-base font-bold text-[#0A162E]">
+              <p className="font-mono text-xs font-bold text-[#B88928]">
+                PROJECT 0{idx + 1}
+              </p>
+              <h3 className="mt-2 font-heading text-base font-bold text-[#0D172A]">
                 {project.title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#3D4B63]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#334155]">
                 {project.summary}
               </p>
             </div>
-            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#F1EFEA] pt-3">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded border border-[#E9D7AD] bg-[#FBF6E9] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7D5B14]"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
+            <p className="mt-4 border-t border-[#DDDAD2] pt-3 font-mono text-[11px] font-medium text-[#64748B]">
+              {project.tech.join(" · ")}
+            </p>
           </article>
         ))}
       </div>

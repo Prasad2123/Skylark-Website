@@ -1,5 +1,3 @@
-import { Briefcase, CheckCircle2 } from "lucide-react";
-
 export function CareerRoles({
   roles,
   tools,
@@ -11,43 +9,33 @@ export function CareerRoles({
 }) {
   return (
     <section className="mt-10" aria-labelledby="career-roles-heading">
-      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-        <Briefcase className="h-3.5 w-3.5 text-[#C89B3C]" />
-        HIRING OUTCOMES &amp; ROLES
-      </span>
+      <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+        JOB ROLES PREPARED FOR
+      </p>
       <h2
         id="career-roles-heading"
-        className="mt-1 font-heading text-xl font-bold text-[#0A162E]"
+        className="mt-2 font-heading text-xl font-bold text-[#0D172A]"
       >
-        Target Job Roles &amp; Career Progression
+        Target Roles After Completion
       </h2>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+      <div className="mt-4 divide-y divide-[#DDDAD2] rounded-md border border-[#DDDAD2] bg-white">
         {roles.map((role, idx) => (
           <div
             key={role}
-            className="card-editorial flex flex-col justify-between rounded-2xl p-5"
+            className="flex flex-col justify-between gap-2 px-5 py-4 sm:flex-row sm:items-center"
           >
-            <div>
-              <span className="rounded-md border border-[#E9D7AD] bg-[#FBF6E9] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7D5B14]">
-                TRACK ROLE 0{idx + 1}
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-xs font-bold text-[#B88928]">
+                0{idx + 1}
               </span>
-              <h3 className="mt-3 font-heading text-base font-bold text-[#0A162E]">
+              <h3 className="font-heading text-base font-bold text-[#0D172A]">
                 {role}
               </h3>
-              <p className="mt-1 text-xs text-[#64748B]">{shortHighlight}</p>
             </div>
-
-            <ul className="mt-4 space-y-1.5 border-t border-[#F1EFEA] pt-3 text-xs text-[#3D4B63]">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C89B3C]" />
-                <span>Core stack ({tools.slice(0, 2).join(", ")})</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C89B3C]" />
-                <span>Portfolio + Domain Internship ready</span>
-              </li>
-            </ul>
+            <p className="font-mono text-xs text-[#64748B]">
+              {shortHighlight} | {tools.slice(0, 2).join(", ")}
+            </p>
           </div>
         ))}
       </div>

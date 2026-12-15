@@ -11,30 +11,29 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="border-t border-[#E3E0D8] bg-white py-16 sm:py-24">
+    <section className="bg-[#F9F8F5] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-              ADMISSIONS FAQ
-            </span>
-            <h2 className="mt-2 font-heading text-2xl font-extrabold leading-[1.12] text-[#0A162E] sm:text-3xl">
-              Everything Students Ask Before Joining
+            <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+              07 / ADMISSIONS FAQ
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0D172A] sm:text-3xl">
+              Common Questions Before Joining
             </h2>
           </div>
         </Reveal>
 
-        {/* 2-Column Interactive FAQ Accordion */}
         <div className="mt-8 grid gap-4 md:grid-cols-2 md:items-start">
           {HOME_ADMISSIONS_FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={item.question}
-                className={`overflow-hidden rounded-2xl border transition-colors ${
+                className={`overflow-hidden rounded-md border transition-colors duration-150 ${
                   isOpen
-                    ? "border-[#C89B3C]/60 bg-[#FBF6E9]/45 shadow-card"
-                    : "border-[#E3E0D8] bg-[#F8F7F4]"
+                    ? "border-[#B88928] bg-white"
+                    : "border-[#DDDAD2] bg-white"
                 }`}
               >
                 <button
@@ -43,12 +42,12 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 p-5 text-left"
                 >
-                  <span className="font-heading text-sm font-bold text-[#0A162E] sm:text-base">
+                  <span className="font-heading text-sm font-bold text-[#0D172A] sm:text-base">
                     {item.question}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#0C1B3A] transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-[#C89B3C]" : ""
+                    className={`h-5 w-5 shrink-0 text-[#0F2040] transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#B88928]" : ""
                     }`}
                   />
                 </button>
@@ -58,10 +57,10 @@ export function FaqSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.24, ease: LUXURY_EASE }}
+                      transition={{ duration: 0.2, ease: LUXURY_EASE }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-[#E3E0D8]/80 bg-white px-5 py-4 text-sm leading-relaxed text-[#3D4B63]">
+                      <div className="border-t border-[#DDDAD2] bg-[#F9F8F5] px-5 py-4 text-sm leading-relaxed text-[#334155]">
                         {item.answer}
                       </div>
                     </motion.div>
@@ -72,27 +71,21 @@ export function FaqSection() {
           })}
         </div>
 
-        {/* Authoritative Abyssal Navy + Brushed Gold Final Enrollment Banner */}
-        <Reveal delayMs={80}>
-          <div className="bg-sovereign-band relative mt-16 overflow-hidden rounded-3xl border border-[#C89B3C]/35 text-white shadow-[0_28px_60px_-16px_rgba(6,14,31,0.5)]">
-            <div
-              className="gold-hairline-top h-[1.5px] w-full"
-              aria-hidden="true"
-            />
-
-            <div className="relative flex flex-col justify-between gap-8 p-8 sm:p-12 lg:flex-row lg:items-center">
+        {/* Solid Dark Navy Enrollment Band */}
+        <Reveal delayMs={60}>
+          <div className="mt-14 rounded-md border border-[#23334F] bg-[#0A1628] p-8 text-white sm:p-12">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#C89B3C]/40 bg-[#0C1B3A] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#E8C872]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  FREE DEMO LECTURES AVAILABLE
-                </span>
-                <h2 className="mt-3 font-heading text-2xl font-extrabold leading-[1.12] text-white sm:text-4xl">
-                  Ready to Upgrade Your Tech Career from Where You Are?
+                <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#E5C36E]">
+                  DEMO LECTURES OPEN
+                </p>
+                <h2 className="mt-3 font-heading text-2xl font-extrabold text-white sm:text-3xl">
+                  Attend Two Live Classes Before You Decide
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                  Attend 2 free classroom or hybrid demo sessions at our
-                  Pradhikaran, Nigdi campus and get a personalized roadmap from
-                  our mentors.
+                  Visit our Pradhikaran, Nigdi campus or join online in hybrid
+                  mode to meet our faculty, see our lab setup, and pick the
+                  right starting batch.
                 </p>
               </div>
 
@@ -100,15 +93,15 @@ export function FaqSection() {
                 <Link
                   href="/contact#register"
                   prefetch={true}
-                  className="btn-gold btn-gold-sheen group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold"
+                  className="btn-gold inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-bold"
                 >
                   <span>Book Free Demo Lecture</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/courses"
                   prefetch={true}
-                  className="inline-flex items-center justify-center rounded-xl border border-[#E8C872]/45 bg-transparent px-6 py-3.5 text-sm font-semibold text-[#E8C872] transition-colors hover:bg-[#E8C872]/10"
+                  className="inline-flex items-center justify-center rounded-md border border-[#23334F] bg-[#0F2040] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#E5C36E]"
                 >
                   Browse All Courses
                 </Link>

@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { SocialLinks } from "@/components/SocialLinks";
 import { AdmissionsSteps } from "@/components/contact/AdmissionsSteps";
 import { CampusDirections } from "@/components/contact/CampusDirections";
@@ -13,25 +12,26 @@ import { SITE_INFO } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact & Student Registration | Skylark Computer",
   description:
-    "Register for upcoming batches at Skylark Computer, Sector-26, Pradhikaran, Nigdi, Pune. No login required.",
+    "Register for upcoming batches at Skylark Computer, ABC Junction, Sector-26, Pradhikaran, Nigdi, Pune - 411044. No login required.",
 };
 
 export default function ContactPage() {
   return (
     <>
-      {/* Section 1 & 2: Compact Admissions Header + Registration Form & Elevated Campus Info Card */}
-      <section className="bg-[#F8F7F4] pt-6 pb-14 lg:pt-8 lg:pb-16">
+      {/* Section 1 & 2: Admissions Header + Registration Form & Campus Desk */}
+      <section className="border-b border-[#DDDAD2] bg-[#F9F8F5] pb-14 pt-8 lg:pb-16 lg:pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl pb-6">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
+          <div className="max-w-3xl pb-8">
+            <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
               ADMISSIONS &amp; CAMPUS DESK
-            </span>
-            <h1 className="mt-1.5 font-heading text-3xl font-extrabold leading-[1.1] text-[#0A162E] sm:text-4xl">
+            </p>
+            <h1 className="mt-2 font-heading text-3xl font-extrabold text-[#0D172A] sm:text-4xl">
               Register for a Batch or Visit Our Nigdi Campus
             </h1>
-            <p className="mt-2 text-sm text-[#3D4B63] sm:text-base">
-              Complete the quick registration form below or connect directly with
-              our Pradhikaran, Nigdi campus team for free counseling.
+            <p className="mt-2 text-sm leading-relaxed text-[#334155] sm:text-base">
+              Submit the registration form below to schedule a free demo
+              lecture, or walk into our Sector-26, Pradhikaran campus Monday
+              through Saturday.
             </p>
           </div>
 
@@ -41,7 +41,7 @@ export default function ContactPage() {
               <Reveal>
                 <Suspense
                   fallback={
-                    <div className="rounded-2xl border border-[#E3E0D8] bg-white p-8 text-sm text-[#3D4B63] shadow-card">
+                    <div className="rounded-md border border-[#DDDAD2] bg-white p-8 text-sm text-[#334155]">
                       Loading registration form...
                     </div>
                   }
@@ -51,100 +51,62 @@ export default function ContactPage() {
               </Reveal>
             </div>
 
-            {/* Right Column: Elevated Skylark Campus Info Card with Gold Top Hairline */}
+            {/* Right Column: Campus Desk Details */}
             <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-5">
-              <Reveal delayMs={70}>
-                <div className="card-editorial overflow-hidden rounded-2xl">
-                  <div
-                    className="h-[3px] w-full bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-5 p-6 sm:p-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1EFEA] pb-4">
-                      <div>
-                        <h2 className="font-heading text-xl font-bold text-[#0A162E]">
-                          Skylark Computer, Pune
-                        </h2>
-                        <p className="text-xs text-[#64748B]">
-                          Main Training &amp; Placement Campus
-                        </p>
-                      </div>
-                      <span className="rounded-full border border-[#E9D7AD] bg-[#FBF6E9] px-3 py-1 font-mono text-[11px] font-semibold text-[#7D5B14]">
-                        EST. {SITE_INFO.establishedYear}
-                      </span>
+              <Reveal delayMs={40}>
+                <div className="rounded-md border border-[#DDDAD2] border-t-[3px] border-t-[#B88928] bg-white p-6 sm:p-8">
+                  <div className="border-b border-[#DDDAD2] pb-4">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9E731D]">
+                      Est. {SITE_INFO.establishedYear} | Nigdi, Pune
+                    </p>
+                    <h2 className="mt-1 font-heading text-xl font-bold text-[#0D172A]">
+                      Skylark Computer, Pune
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[#64748B]">
+                      Main Training &amp; Placement Campus
+                    </p>
+                  </div>
+
+                  <dl className="divide-y divide-[#DDDAD2]">
+                    <div className="py-4">
+                      <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                        Campus Address
+                      </dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-[#334155]">
+                        {SITE_INFO.address}
+                      </dd>
                     </div>
 
-                    <div className="flex items-start gap-3">
-                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C]">
-                        <MapPin className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                          CAMPUS ADDRESS
-                        </p>
-                        <p className="mt-1 text-sm leading-relaxed text-[#3D4B63]">
-                          {SITE_INFO.address}
-                        </p>
-                      </div>
+                    <div className="py-4">
+                      <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                        Phone
+                      </dt>
+                      <dd className="mt-1 font-mono text-sm font-semibold text-[#0D172A]">
+                        {SITE_INFO.phone} | {SITE_INFO.mobile}
+                      </dd>
                     </div>
 
-                    <div className="flex items-start gap-3">
-                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C]">
-                        <Phone className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                            PHONE
-                          </p>
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                            <CheckCircle2 className="h-3 w-3" />
-                            Phone Verified
-                          </span>
-                        </div>
-                        <p className="mt-1 font-mono text-sm font-semibold text-[#0A162E]">
-                          {SITE_INFO.phone} · {SITE_INFO.mobile}
-                        </p>
-                      </div>
+                    <div className="py-4">
+                      <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                        Email
+                      </dt>
+                      <dd className="mt-1 text-sm font-medium text-[#0D172A]">
+                        {SITE_INFO.email}
+                      </dd>
                     </div>
 
-                    <div className="flex items-start gap-3">
-                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C]">
-                        <Mail className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                            EMAIL
-                          </p>
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                            <CheckCircle2 className="h-3 w-3" />
-                            Email Verified
-                          </span>
-                        </div>
-                        <p className="mt-1 text-sm font-medium text-[#0A162E]">
-                          {SITE_INFO.email}
-                        </p>
-                      </div>
+                    <div className="py-4">
+                      <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                        Office Timings
+                      </dt>
+                      <dd className="mt-1 font-mono text-xs text-[#334155] sm:text-sm">
+                        {SITE_INFO.hours}
+                      </dd>
                     </div>
+                  </dl>
 
-                    <div className="flex items-start gap-3">
-                      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C]">
-                        <Clock className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                          OFFICE TIMINGS
-                        </p>
-                        <p className="mt-1 font-mono text-xs text-[#3D4B63] sm:text-sm">
-                          {SITE_INFO.hours}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="border-t border-[#F1EFEA] pt-4">
-                      <SocialLinks variant="light" />
-                    </div>
+                  <div className="border-t border-[#DDDAD2] pt-5">
+                    <SocialLinks variant="light" />
                   </div>
                 </div>
               </Reveal>
@@ -153,16 +115,16 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Section 3: "What Happens After You Register?" 3-Step Admissions Process */}
+      {/* Section 3: What Happens After You Register */}
       <AdmissionsSteps />
 
-      {/* Section 4: Campus Location, Landmarks & Embedded Google Map */}
+      {/* Section 4: Campus Directions & Map */}
       <CampusDirections />
 
-      {/* Section 5: Department Quick-Contact Cards */}
+      {/* Section 5: Department Desks */}
       <DepartmentDesks />
 
-      {/* Section 6: Campus Visit & Registration FAQs */}
+      {/* Section 6: Campus Visit FAQs */}
       <ContactFaqAccordion />
     </>
   );

@@ -2,15 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  AlertCircle,
-  BookOpen,
-  CheckCircle2,
-  Headset,
-  MessageCircle,
-  Phone,
-  X,
-} from "lucide-react";
+import { CheckCircle2, Headset, X } from "lucide-react";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { LUXURY_EASE } from "@/components/ui/MotionPrimitives";
 import { useSyllabusModal } from "@/context/SyllabusContext";
@@ -26,7 +18,7 @@ const ENQUIRY_SUBMITTED_KEY = "skylark_enquiry_submitted";
 const COURSE_OPTIONS = courses.map((c) => ({
   value: c.slug,
   label: c.title,
-  sublabel: `${c.domain} · ${c.duration}`,
+  sublabel: `${c.domain} | ${c.duration}`,
 }));
 
 export function FloatingEnquiryButton() {
@@ -170,37 +162,32 @@ export function FloatingEnquiryButton() {
       <AnimatePresence>
         {mode === "prompt" && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.22, ease: LUXURY_EASE }}
-            className="fixed bottom-20 left-4 right-4 z-40 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-2xl border border-[#E3E0D8] bg-white shadow-[0_24px_48px_-12px_rgba(6,14,31,0.22)] sm:bottom-24 sm:left-auto sm:right-6 sm:w-full sm:max-w-sm"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.18, ease: LUXURY_EASE }}
+            className="fixed bottom-20 left-4 right-4 z-40 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-md border border-[#DDDAD2] border-t-[3px] border-t-[#B88928] bg-white shadow-[0_14px_34px_-8px_rgba(10,22,40,0.2)] sm:bottom-24 sm:left-auto sm:right-6 sm:w-full sm:max-w-sm"
             role="region"
             aria-label="Course enquiry assistant"
           >
-            <div
-              className="h-[3px] w-full bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
-              aria-hidden="true"
-            />
             <div className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E9D7AD] bg-[#FBF6E9] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7D5B14]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <p className="border-l-2 border-[#B88928] pl-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
                     ADMISSIONS DESK · NIGDI
-                  </span>
-                  <h2 className="mt-2 font-heading text-base font-bold text-[#0A162E]">
-                    Have questions about courses or batches?
+                  </p>
+                  <h2 className="mt-2 font-heading text-base font-bold text-[#0D172A]">
+                    Questions about courses or batch timings?
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#3D4B63]">
-                    Register now or talk to our academic counselor.
+                  <p className="mt-1 text-xs leading-relaxed text-[#334155]">
+                    Request a callback or speak with an academic advisor directly.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleClose}
                   aria-label="Dismiss assistant popup"
-                  className="rounded-lg p-1 text-[#64748B] transition-colors hover:bg-[#F8F7F4] hover:text-[#0A162E]"
+                  className="rounded p-1 text-[#64748B] transition-colors hover:bg-[#F1EFEA] hover:text-[#0D172A]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -210,16 +197,15 @@ export function FloatingEnquiryButton() {
                 <button
                   type="button"
                   onClick={() => setMode("form")}
-                  className="btn-navy btn-gold-sheen w-full rounded-xl px-4 py-2.5 text-xs font-semibold"
+                  className="btn-navy w-full rounded-md px-4 py-2.5 text-xs font-semibold"
                 >
                   Quick Registration / Callback
                 </button>
                 <a
                   href={`tel:${SITE_INFO.mobile.replace(/\s+/g, "")}`}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#0C1B3A]/20 bg-[#F8F7F4] px-4 py-2.5 font-mono text-xs font-semibold text-[#0C1B3A] transition-colors hover:border-[#C89B3C] hover:bg-[#FBF6E9]"
+                  className="inline-flex w-full items-center justify-center rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-4 py-2.5 font-mono text-xs font-semibold text-[#0F2040] transition-colors hover:border-[#B88928]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#C89B3C]" />
-                  Call us @ {SITE_INFO.mobile}
+                  Call {SITE_INFO.mobile}
                 </a>
               </div>
             </div>
@@ -228,32 +214,28 @@ export function FloatingEnquiryButton() {
 
         {mode === "form" && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.22, ease: LUXURY_EASE }}
-            className="fixed bottom-20 left-4 right-4 z-50 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-2xl border border-[#E3E0D8] bg-white shadow-[0_24px_54px_-12px_rgba(6,14,31,0.28)] sm:bottom-24 sm:left-auto sm:right-6 sm:w-full sm:max-w-md"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.18, ease: LUXURY_EASE }}
+            className="fixed bottom-20 left-4 right-4 z-50 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-md border border-[#DDDAD2] border-t-[3px] border-t-[#B88928] bg-white shadow-[0_18px_40px_-10px_rgba(10,22,40,0.24)] sm:bottom-24 sm:left-auto sm:right-6 sm:w-full sm:max-w-md"
             role="dialog"
             aria-modal="true"
             aria-labelledby="quick-enquiry-title"
           >
-            <div
-              className="h-[3px] w-full bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
-              aria-hidden="true"
-            />
             <div className="p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="inline-block rounded-full border border-[#E9D7AD] bg-[#FBF6E9] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7D5B14]">
+                  <p className="border-l-2 border-[#B88928] pl-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
                     QUICK ENQUIRY
-                  </span>
+                  </p>
                   <h2
                     id="quick-enquiry-title"
-                    className="mt-2 font-heading text-xl font-bold text-[#0A162E]"
+                    className="mt-2 font-heading text-xl font-bold text-[#0D172A]"
                   >
                     Request a Callback
                   </h2>
-                  <p className="mt-1 text-sm text-[#3D4B63]">
+                  <p className="mt-1 text-sm text-[#334155]">
                     Speak with an academic counselor at Skylark Computer, Nigdi.
                   </p>
                 </div>
@@ -261,25 +243,25 @@ export function FloatingEnquiryButton() {
                   type="button"
                   onClick={handleClose}
                   aria-label="Close Quick Enquiry"
-                  className="rounded-lg p-1.5 text-[#64748B] transition-colors hover:bg-[#F8F7F4] hover:text-[#0A162E]"
+                  className="rounded p-1.5 text-[#64748B] transition-colors hover:bg-[#F1EFEA] hover:text-[#0D172A]"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {submitted ? (
-                <div className="mt-6 rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] p-5 text-center">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#C89B3C]" />
-                  <h3 className="mt-3 font-heading text-lg font-bold text-[#0A162E]">
-                    Enquiry Captured
+                <div className="mt-6 rounded-md border border-[#DDDAD2] bg-[#F9F8F5] p-5 text-center">
+                  <CheckCircle2 className="mx-auto h-9 w-9 text-[#B88928]" />
+                  <h3 className="mt-3 font-heading text-lg font-bold text-[#0D172A]">
+                    Enquiry Received
                   </h3>
-                  <p className="mt-1 text-sm text-[#3D4B63]">
+                  <p className="mt-1 text-sm text-[#334155]">
                     Thank you,{" "}
-                    <span className="font-semibold text-[#0A162E]">
+                    <span className="font-semibold text-[#0D172A]">
                       {name}
                     </span>
-                    . Our counseling team will contact you shortly on{" "}
-                    <span className="font-mono font-semibold text-[#0A162E]">
+                    . Our admissions desk will call you shortly on{" "}
+                    <span className="font-mono font-semibold text-[#0D172A]">
                       {mobile}
                     </span>
                     .
@@ -287,7 +269,7 @@ export function FloatingEnquiryButton() {
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="btn-navy mt-4 inline-flex items-center justify-center rounded-xl px-5 py-2 text-sm font-semibold"
+                    className="btn-navy mt-4 inline-flex items-center justify-center rounded-md px-5 py-2 text-sm font-semibold"
                   >
                     Done
                   </button>
@@ -307,16 +289,15 @@ export function FloatingEnquiryButton() {
                   </div>
 
                   {errorMsg && (
-                    <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-900">
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                      <span>{errorMsg}</span>
+                    <div className="rounded-md border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-900">
+                      {errorMsg}
                     </div>
                   )}
 
                   <div>
                     <label
                       htmlFor="qe-name"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                     >
                       Full Name
                     </label>
@@ -328,14 +309,14 @@ export function FloatingEnquiryButton() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Aarav Deshmukh"
-                      className="mt-1 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#0A162E] placeholder:text-[#64748B]/60 transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                      className="mt-1 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2.5 text-sm text-[#0D172A] placeholder:text-[#64748B]/70 transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="qe-phone"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                     >
                       10-Digit Mobile Number
                     </label>
@@ -351,7 +332,7 @@ export function FloatingEnquiryButton() {
                         setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))
                       }
                       placeholder="9822054100"
-                      className="mt-1 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2.5 font-mono text-sm text-[#0A162E] placeholder:text-[#64748B]/60 transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                      className="mt-1 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2.5 font-mono text-sm text-[#0D172A] placeholder:text-[#64748B]/70 transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -361,13 +342,12 @@ export function FloatingEnquiryButton() {
                     value={courseSlug}
                     onChange={setCourseSlug}
                     options={COURSE_OPTIONS}
-                    leadingIcon={<BookOpen className="h-4 w-4" />}
                   />
 
                   <div>
                     <label
                       htmlFor="qe-message"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+                      className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
                     >
                       Preferred Batch / Question (Optional)
                     </label>
@@ -378,35 +358,31 @@ export function FloatingEnquiryButton() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Morning or evening batch inquiry..."
-                      className="mt-1 w-full rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3.5 py-2 text-sm text-[#0A162E] placeholder:text-[#64748B]/60 transition-all focus:border-[#0C1B3A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                      className="mt-1 w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3.5 py-2 text-sm text-[#0D172A] placeholder:text-[#64748B]/70 transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn-navy btn-gold-sheen w-full rounded-xl px-5 py-3 text-sm font-semibold disabled:opacity-60"
+                    className="btn-navy w-full rounded-md px-5 py-3 text-sm font-semibold disabled:opacity-60"
                   >
-                    {submitting
-                      ? "Sending Enquiry..."
-                      : "Submit Quick Enquiry"}
+                    {submitting ? "Sending Enquiry..." : "Submit Quick Enquiry"}
                   </button>
 
-                  <div className="grid grid-cols-2 gap-2.5 border-t border-[#E3E0D8] pt-3">
+                  <div className="grid grid-cols-2 gap-2.5 border-t border-[#DDDAD2] pt-3">
                     <a
                       href={`tel:${SITE_INFO.mobile.replace(/\s+/g, "")}`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3 py-2 text-xs font-semibold text-[#0A162E] transition-colors hover:border-[#C89B3C] hover:bg-[#FBF6E9]"
+                      className="inline-flex items-center justify-center rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3 py-2 text-xs font-semibold text-[#0D172A] transition-colors hover:border-[#B88928]"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#C89B3C]" />
                       Call Campus
                     </a>
                     <a
                       href={`https://wa.me/${cleanPhone}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E3E0D8] bg-[#F8F7F4] px-3 py-2 text-xs font-semibold text-[#0A162E] transition-colors hover:border-[#C89B3C] hover:bg-[#FBF6E9]"
+                      className="inline-flex items-center justify-center rounded-md border border-[#DDDAD2] bg-[#F9F8F5] px-3 py-2 text-xs font-semibold text-[#0D172A] transition-colors hover:border-[#B88928]"
                     >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#C89B3C]" />
                       WhatsApp
                     </a>
                   </div>
@@ -417,13 +393,12 @@ export function FloatingEnquiryButton() {
         )}
       </AnimatePresence>
 
-      {/* Fixed Bottom-Right Circular Deep Sovereign Navy Button with Burnished Gold Ring */}
       <button
         type="button"
         onClick={handleToggleButton}
         aria-label={isOpen ? "Close enquiry assistant" : "Open Quick Enquiry"}
         aria-expanded={isOpen}
-        className="fixed bottom-4 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#C89B3C] bg-[#0C1B3A] text-[#E8C872] shadow-[0_12px_28px_-4px_rgba(6,14,31,0.48)] transition-all duration-200 hover:scale-105 hover:border-[#E8C872] hover:bg-[#152952] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+        className="fixed bottom-4 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#B88928] bg-[#0F2040] text-[#E5C36E] shadow-[0_8px_20px_-4px_rgba(10,22,40,0.35)] transition-colors duration-150 hover:bg-[#182F59] focus:outline-none focus:ring-2 focus:ring-[#B88928] focus:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
       >
         {isOpen ? <X className="h-6 w-6" /> : <Headset className="h-6 w-6" />}
       </button>

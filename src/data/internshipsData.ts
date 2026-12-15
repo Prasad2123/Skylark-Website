@@ -35,16 +35,16 @@ export const INTERNSHIP_DOMAIN_DETAILS: InternshipDomainDetail[] = [
     id: "dom-web",
     domain: "Full-Stack Web",
     title: "Full-Stack Web & Frontend Engineering Internship",
-    duration: "4–6 Weeks Applied Sprint",
+    duration: "4 to 6 Weeks",
     problemStatement:
-      "Build a multi-view SaaS workspace and customer portal with responsive Tailwind layouts, client-side state, and authenticated REST API flows.",
+      "Build a multi-view workspace and customer portal with responsive CSS layouts, client-side state handling, and authenticated REST API flows.",
     sprintStructure:
-      "Week 1 UI Architecture -> Week 2 API & State -> Week 3 Responsive QA -> Week 4 Production Demo",
-    reviewCadence: "Twice-weekly Git PR reviews & accessibility checks",
+      "Week 1: UI Structure | Week 2: API & State | Week 3: Responsive QA | Week 4: Final Demo",
+    reviewCadence: "Twice-weekly Git pull-request reviews and layout checks",
     deliverables: [
-      "Responsive React / Angular SPA deployed with clean Git history",
-      "Reusable form validation, error states, and REST integration",
-      "Final architecture walkthrough presented to senior mentor",
+      "Responsive React or Angular SPA pushed with clean Git commit history",
+      "Form validation, error handling, and REST API integration",
+      "Final code walkthrough presented to a senior trainer",
     ],
     stack: ["HTML5 & CSS3", "JavaScript ES6+", "React.js", "Angular", "Git"],
     courseSlug: "full-stack-web-development",
@@ -53,16 +53,16 @@ export const INTERNSHIP_DOMAIN_DETAILS: InternshipDomainDetail[] = [
     id: "dom-java",
     domain: "Java & Spring Boot",
     title: "Enterprise Java & Spring Boot Backend Internship",
-    duration: "4–6 Weeks Applied Sprint",
+    duration: "4 to 6 Weeks",
     problemStatement:
-      "Architect a layered order and inventory microservice handling DTO validation, role-based access, exception mapping, and MySQL persistence.",
+      "Build a layered order and inventory backend service handling DTO validation, role-based access, exception mapping, and MySQL persistence.",
     sprintStructure:
-      "Week 1 ER & JPA Entities -> Week 2 Service Layer -> Week 3 JUnit & Security -> Week 4 Capstone Defense",
-    reviewCadence: "Architecture walkthroughs & JUnit coverage audits",
+      "Week 1: ER & JPA Entities | Week 2: Service Layer | Week 3: JUnit & Security | Week 4: Final Review",
+    reviewCadence: "Code structure reviews and JUnit coverage checks",
     deliverables: [
-      "RESTful Spring Boot API with Swagger/Postman collection",
-      "Normalized MySQL schema with Spring Data JPA repositories",
-      "JUnit 5 service tests & global exception handler",
+      "RESTful Spring Boot API tested with Postman collections",
+      "Normalized MySQL schema connected via Spring Data JPA repositories",
+      "JUnit 5 service tests and centralized exception handling",
     ],
     stack: ["Core Java", "Spring Boot", "Spring Data JPA", "MySQL", "JUnit 5"],
     courseSlug: "oops-and-enterprise-java",
@@ -71,16 +71,16 @@ export const INTERNSHIP_DOMAIN_DETAILS: InternshipDomainDetail[] = [
     id: "dom-python",
     domain: "Python & Data Analytics",
     title: "Python, Power BI & Tableau Analytics Internship",
-    duration: "4 Weeks Applied Sprint",
+    duration: "4 Weeks",
     problemStatement:
-      "Clean raw multi-source retail datasets in Python/Pandas, model a star schema, and deliver executive KPI dashboards with DAX time intelligence.",
+      "Clean raw multi-source retail datasets in Python and Pandas, build a star schema, and deliver KPI dashboards with DAX time intelligence.",
     sprintStructure:
-      "Week 1 Data Cleaning -> Week 2 Star Schema & DAX -> Week 3 Tableau Story -> Week 4 Executive Pitch",
-    reviewCadence: "Weekly DAX formula audits & executive storytelling reviews",
+      "Week 1: Data Cleaning | Week 2: Star Schema & DAX | Week 3: Tableau Story | Week 4: Final Pitch",
+    reviewCadence: "Weekly DAX formula audits and dashboard clarity checks",
     deliverables: [
-      "Automated Pandas EDA & anomaly-detection Python notebook",
-      "Interactive Power BI executive suite with row-level security",
-      "Multi-sheet Tableau dashboard with business recommendations",
+      "Automated Pandas EDA and anomaly-check Python notebook",
+      "Interactive Power BI workbook with row-level security",
+      "Multi-sheet Tableau dashboard with written business findings",
     ],
     stack: ["Python", "Pandas", "Power BI & DAX", "Tableau", "SQL"],
     courseSlug: "python-and-bi-analytics-suite",
@@ -89,16 +89,16 @@ export const INTERNSHIP_DOMAIN_DETAILS: InternshipDomainDetail[] = [
     id: "dom-android",
     domain: "Android Mobile",
     title: "Native Android App Development Internship",
-    duration: "4–6 Weeks Applied Sprint",
+    duration: "4 to 6 Weeks",
     problemStatement:
       "Develop an offline-first mobile productivity application using Jetpack MVVM, Room local persistence, Retrofit sync, and Material components.",
     sprintStructure:
-      "Week 1 Material UI -> Week 2 MVVM & Room -> Week 3 Retrofit Sync -> Week 4 Signed AAB Release",
-    reviewCadence: "Screen-by-screen Material UI & lifecycle memory reviews",
+      "Week 1: Material UI | Week 2: MVVM & Room | Week 3: Retrofit Sync | Week 4: Signed AAB Build",
+    reviewCadence: "Screen-by-screen Material UI and lifecycle memory checks",
     deliverables: [
-      "Multi-screen Kotlin/Java app with ViewModel & LiveData",
-      "Offline Room SQLite database synced via Retrofit REST",
-      "Signed release AAB package & Play Console checklist",
+      "Multi-screen Kotlin or Java app with ViewModel and LiveData",
+      "Offline Room SQLite database synced via Retrofit REST calls",
+      "Signed release AAB bundle and Play Console pre-release checklist",
     ],
     stack: ["Kotlin / Java", "Android Studio", "MVVM", "Room DB", "Retrofit"],
     courseSlug: "android-app-development",
@@ -107,16 +107,16 @@ export const INTERNSHIP_DOMAIN_DETAILS: InternshipDomainDetail[] = [
     id: "dom-db",
     domain: "Database Engineering",
     title: "Relational Database & MySQL CLI Engineering Internship",
-    duration: "3–4 Weeks Applied Sprint",
+    duration: "3 to 4 Weeks",
     problemStatement:
-      "Design a normalized 3NF e-commerce and ERP database entirely from the MySQL CLI, eliminating slow full-table scans using composite B-Tree indexes.",
+      "Design a normalized 3NF e-commerce and ERP database directly from the MySQL CLI, fixing slow full-table scans with composite B-Tree indexes.",
     sprintStructure:
-      "Week 1 3NF Modeling -> Week 2 Joins & CTEs -> Week 3 Stored Procs & Triggers -> Week 4 EXPLAIN Audit",
-    reviewCadence: "EXPLAIN plan & ACID transaction defense with senior mentor",
+      "Week 1: 3NF Modeling | Week 2: Joins & CTEs | Week 3: Stored Procs & Triggers | Week 4: EXPLAIN Audit",
+    reviewCadence: "EXPLAIN plan and ACID transaction defense with senior trainer",
     deliverables: [
-      "3NF ER diagram & DDL/DML scripts executed on MySQL CLI",
-      "Stored procedures, views, triggers & ACID rollback blocks",
-      "Before/after query latency benchmark report via EXPLAIN",
+      "3NF ER diagram and DDL/DML scripts executed on MySQL CLI",
+      "Stored procedures, views, triggers, and ACID rollback blocks",
+      "Before and after query latency benchmark report via EXPLAIN",
     ],
     stack: ["MySQL CLI", "3NF Modeling", "CTEs & Window Fns", "EXPLAIN Tuning"],
     courseSlug: "database-mastery-with-mysql-cli",
@@ -126,62 +126,62 @@ export const INTERNSHIP_DOMAIN_DETAILS: InternshipDomainDetail[] = [
 export const SPRINT_EXECUTION_WEEKS: SprintWeek[] = [
   {
     week: "WEEK 01",
-    title: "Requirement & Schema Design",
+    title: "Specification & Schema Design",
     summary:
-      "Analyze problem statements, draft ER diagrams or component trees, and initialize your Git feature repository.",
-    output: "Approved Spec & Repo Setup",
+      "Break down the problem statement, draw ER diagrams or component trees, and set up your Git repository.",
+    output: "Approved Spec & Repo",
   },
   {
     week: "WEEK 02",
-    title: "Core Feature & API Implementation",
+    title: "Core Module & API Build",
     summary:
-      "Build modular backend services, analytics pipelines, or responsive UI views with clean coding standards.",
-    output: "Working Core Modules",
+      "Write backend services, data cleaning scripts, or UI views following clean naming and folder conventions.",
+    output: "Working Core Features",
   },
   {
     week: "WEEK 03",
-    title: "Testing, Optimization & Peer Review",
+    title: "Testing, Tuning & Code Review",
     summary:
-      "Write unit checks, inspect SQL EXPLAIN plans or network payloads, and resolve senior mentor PR feedback.",
-    output: "Mentor Code Audit Pass",
+      "Add unit tests, inspect SQL EXPLAIN plans or network calls, and fix issues flagged during trainer review.",
+    output: "Trainer Audit Sign-Off",
   },
   {
     week: "WEEK 04",
-    title: "Final Demo, Docs & Certificate Issue",
+    title: "Final Demo, Docs & Certificate",
     summary:
-      "Present a live architecture walkthrough, publish README documentation, and earn your verified certificate.",
+      "Present a live walkthrough of your application, finish the README guide, and receive your verified certificate.",
     output: "Verified ID Credential",
   },
 ];
 
 export const EVALUATION_RUBRIC: RubricCriterion[] = [
   {
-    parameter: "Code Quality & Clean Architecture",
+    parameter: "Code Quality & Structure",
     weight: "35%",
     percent: 35,
     details:
-      "Modular naming, separation of concerns, error handling, and adherence to language idioms.",
+      "Clear naming, proper separation of layers, exception handling, and readable functions.",
   },
   {
     parameter: "Problem Solving & Debugging",
     weight: "25%",
     percent: 25,
     details:
-      "Logical edge-case coverage, efficient SQL/algorithm choices, and independent bug diagnosis.",
+      "Edge-case handling, sensible SQL or algorithm choices, and independent bug tracing.",
   },
   {
-    parameter: "Project Documentation & Git Hygiene",
+    parameter: "Documentation & Git Discipline",
     weight: "20%",
     percent: 20,
     details:
-      "Meaningful commit history, structured README setup guide, and clean schema/API docs.",
+      "Meaningful commit messages, working setup steps in README, and clear API or schema notes.",
   },
   {
-    parameter: "Live Project Presentation",
+    parameter: "Live Walkthrough & Viva",
     weight: "20%",
     percent: 20,
     details:
-      "Clear verbal explanation of trade-offs, live feature demo, and confident Q&A defense.",
+      "Explaining your design decisions clearly during the live demo and Q&A.",
   },
 ];
 
@@ -189,21 +189,21 @@ export const INTERNSHIP_FAQS: InternshipFaqItem[] = [
   {
     question: "Who is eligible for Skylark's domain-specific internships?",
     answer:
-      "Every student enrolled in a Skylark technical track automatically transitions into the guided domain internship after completing core modules.",
+      "Every student enrolled in a Skylark technical course moves into the guided domain internship once core syllabus modules are completed.",
   },
   {
-    question: "Are the certificates valid for college credit and MNC interviews?",
+    question: "Are the certificates accepted by Pune colleges and HR teams?",
     answer:
-      "Yes. Certificates include exact sprint dates, technology stack, project title, and a unique verification ID accepted by Pune colleges and corporate HR teams.",
+      "Yes. Each certificate lists exact sprint dates, technology stack, project title, and a unique verification ID checked by Savitribai Phule Pune University colleges and corporate HR teams.",
   },
   {
-    question: "Do I build a solo project or collaborate with mentors?",
+    question: "Do I write my own project or share one file with a group?",
     answer:
-      "You own your repository end-to-end so you can explain every line in interviews, while senior industry trainers conduct weekly sprint reviews.",
+      "You maintain your own repository from start to finish so you can explain every line in an interview, while senior trainers conduct weekly code reviews.",
   },
   {
-    question: "Can I host my capstone project on GitHub and resume?",
+    question: "Can I list the internship project on GitHub and my resume?",
     answer:
-      "Absolutely. Every intern graduates with a documented GitHub repository and live demo walkthrough link ready for technical recruiters.",
+      "Yes. You graduate with a documented GitHub repository and working project demo ready to show technical interviewers.",
   },
 ];

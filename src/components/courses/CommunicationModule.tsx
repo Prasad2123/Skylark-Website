@@ -1,85 +1,75 @@
-import { FileText, MessageSquare, Mic, Users } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 
 const COMMUNICATION_PILLARS = [
   {
-    code: "PILLAR 01",
+    code: "01",
     title: "Technical Articulation",
     description:
       "Explain OOP hierarchies, database joins, and API architecture clearly in plain English during technical rounds.",
-    icon: Mic,
   },
   {
-    code: "PILLAR 02",
+    code: "02",
     title: "Group Discussion Labs",
     description:
-      "Structured 8-student campus GDs practicing active listening, structured opening statements, and confident rebuttals.",
-    icon: Users,
+      "Structured 8-student campus GDs practicing active listening, structured opening statements, and calm rebuttals.",
   },
   {
-    code: "PILLAR 03",
-    title: "Resume & LinkedIn Engineering",
+    code: "03",
+    title: "Resume & GitHub Cleanup",
     description:
-      "Build ATS-friendly single-page resumes backed by real GitHub repositories, live metrics, and quantified internship impact.",
-    icon: FileText,
+      "Write clear single-page resumes backed by working GitHub repositories, measured internship scope, and honest skills.",
   },
   {
-    code: "PILLAR 04",
+    code: "04",
     title: "HR & Managerial Mock Panels",
     description:
-      "Realistic one-on-one behavioral interviews covering project challenges, career transition questions, and salary readiness.",
-    icon: MessageSquare,
+      "Realistic one-on-one behavioral interviews covering project trade-offs, career switch questions, and role readiness.",
   },
 ];
 
 export function CommunicationModule() {
   return (
-    <section className="bg-[#F8F7F4] py-16 sm:py-20">
+    <section className="bg-[#F9F8F5] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#E9D7AD] bg-[#FBF6E9] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7D5B14]">
-                INCLUDED FREE WITH EVERY TECHNICAL COURSE
-              </span>
-              <h2 className="mt-3 font-heading text-2xl font-extrabold text-[#0A162E] sm:text-3xl">
-                4-Pillar Communication &amp; Soft-Skills Curriculum
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <Reveal className="lg:col-span-5">
+            <div>
+              <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+                05 / INCLUDED IN EVERY COURSE
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0D172A] sm:text-3xl">
+                Communication &amp; Interview Practice Built In
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#3D4B63] sm:text-base">
-                Coding gets you shortlisted; communication gets you selected.
-                Every Skylark student completes weekly speaking and interview
-                clinics alongside coding labs.
+              <p className="mt-3 text-sm leading-relaxed text-[#334155] sm:text-base">
+                Writing working code gets your resume shortlisted; explaining
+                your logic clearly gets you selected. Every Skylark student
+                attends weekly speaking, GD, and mock panel sessions at no extra
+                fee.
               </p>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {COMMUNICATION_PILLARS.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <Reveal key={pillar.code} delayMs={idx * 60}>
-                <div className="card-editorial flex h-full flex-col justify-between rounded-2xl p-6">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C]">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold text-[#7D5B14]">
-                        {pillar.code}
-                      </span>
+          <div className="lg:col-span-7">
+            <div className="divide-y divide-[#DDDAD2] border-y border-[#DDDAD2] bg-white px-5 sm:px-6">
+              {COMMUNICATION_PILLARS.map((pillar, idx) => (
+                <Reveal key={pillar.code} delayMs={idx * 40}>
+                  <div className="grid gap-3 py-5 sm:grid-cols-12 sm:items-start">
+                    <span className="font-mono text-xl font-bold text-[#B88928] sm:col-span-2">
+                      {pillar.code}
+                    </span>
+                    <div className="sm:col-span-10">
+                      <h3 className="font-heading text-base font-bold text-[#0D172A]">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#334155]">
+                        {pillar.description}
+                      </p>
                     </div>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-[#0A162E]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#3D4B63]">
-                      {pillar.description}
-                    </p>
                   </div>
-                </div>
-              </Reveal>
-            );
-          })}
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

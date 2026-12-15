@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Terminal } from "lucide-react";
 
 interface LogoSlotProps {
   variant?: "light" | "dark";
@@ -33,7 +32,7 @@ export function LogoSlot({ variant = "light" }: LogoSlotProps) {
     <Link
       href="/"
       prefetch={true}
-      className="group inline-flex min-w-0 shrink items-center gap-2 focus:outline-none sm:gap-2.5"
+      className="group inline-flex min-w-0 shrink items-center gap-2.5 focus:outline-none"
       aria-label="Skylark Computer Home"
     >
       {logoLoaded ? (
@@ -45,28 +44,28 @@ export function LogoSlot({ variant = "light" }: LogoSlotProps) {
       ) : (
         <span className="inline-flex min-w-0 items-center gap-2.5">
           <span
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 ${
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded border font-mono text-xs font-bold tracking-tight transition-colors duration-150 ${
               isDark
-                ? "border-[#C89B3C]/45 bg-[#0C1B3A] text-[#E8C872] group-hover:border-[#E8C872]"
-                : "border-[#C89B3C]/50 bg-[#0C1B3A] text-[#E8C872] shadow-sm group-hover:bg-[#152952]"
+                ? "border-[#B88928] bg-[#0F2040] text-[#E5C36E]"
+                : "border-[#0F2040] bg-[#0F2040] text-[#E5C36E] group-hover:bg-[#182F59]"
             }`}
           >
-            <Terminal className="h-4 w-4 sm:h-5 sm:w-5" />
+            SC
           </span>
           <span className="flex min-w-0 flex-col leading-tight">
             <span
-              className={`truncate font-heading text-sm font-extrabold tracking-tight sm:text-base ${
-                isDark ? "text-white" : "text-[#0A162E]"
+              className={`truncate font-heading text-sm font-bold tracking-tight sm:text-base ${
+                isDark ? "text-white" : "text-[#0D172A]"
               }`}
             >
               Skylark Computer
             </span>
             <span
-              className={`truncate font-mono text-[10px] font-medium uppercase tracking-wider ${
-                isDark ? "text-[#E8C872]" : "text-[#7D5B14]"
+              className={`truncate font-mono text-[10px] font-medium uppercase tracking-[0.12em] ${
+                isDark ? "text-[#E5C36E]" : "text-[#64748B]"
               }`}
             >
-              EST. 2007 // PUNE
+              EST. 2007 · NIGDI, PUNE
             </span>
           </span>
         </span>

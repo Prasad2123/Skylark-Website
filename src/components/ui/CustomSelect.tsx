@@ -177,7 +177,7 @@ export function CustomSelect({
       {label && (
         <label
           htmlFor={triggerId}
-          className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0A162E]"
+          className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D172A]"
         >
           {label}
         </label>
@@ -193,21 +193,21 @@ export function CustomSelect({
         aria-controls={listboxId}
         onClick={toggleOpen}
         onKeyDown={handleKeyDown}
-        className={`flex w-full items-center justify-between gap-2.5 rounded-xl border bg-white text-left font-medium transition-all duration-200 focus:outline-none ${triggerPadding} ${
+        className={`flex w-full items-center justify-between gap-2.5 rounded-md border bg-white text-left font-medium transition-colors duration-150 focus:outline-none ${triggerPadding} ${
           error
-            ? "border-red-500 ring-4 ring-red-500/10"
+            ? "border-red-600 ring-2 ring-red-600/15"
             : isOpen
-              ? "border-[#0C1B3A] ring-4 ring-[#C89B3C]/15"
-              : "border-[#E3E0D8] hover:border-[#C89B3C]"
+              ? "border-[#0F2040] ring-2 ring-[#B88928]/25"
+              : "border-[#DDDAD2] hover:border-[#B88928]"
         } ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
       >
         <span className="flex min-w-0 items-center gap-2.5">
           {leadingIcon && (
-            <span className="shrink-0 text-[#C89B3C]">{leadingIcon}</span>
+            <span className="shrink-0 text-[#B88928]">{leadingIcon}</span>
           )}
           <span
             className={`truncate ${
-              selectedOption ? "text-[#0A162E]" : "text-[#64748B]"
+              selectedOption ? "text-[#0D172A]" : "text-[#64748B]"
             }`}
           >
             {selectedOption ? selectedOption.label : placeholder}
@@ -215,8 +215,8 @@ export function CustomSelect({
         </span>
 
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-[#0C1B3A] transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-[#C89B3C]" : ""
+          className={`h-4 w-4 shrink-0 text-[#0F2040] transition-transform duration-150 ${
+            isOpen ? "rotate-180 text-[#B88928]" : ""
           }`}
         />
       </button>
@@ -229,21 +229,15 @@ export function CustomSelect({
             aria-labelledby={triggerId}
             tabIndex={-1}
             onKeyDown={handleKeyDown}
-            initial={{ opacity: 0, y: openUpward ? 6 : -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: openUpward ? 6 : -6, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: LUXURY_EASE }}
-            className={`absolute left-0 right-0 z-50 overflow-hidden rounded-xl border border-[#E3E0D8] bg-white shadow-[0_18px_38px_-10px_rgba(6,14,31,0.18)] ${
+            initial={{ opacity: 0, y: openUpward ? 4 : -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: openUpward ? 4 : -4 }}
+            transition={{ duration: 0.15, ease: LUXURY_EASE }}
+            className={`absolute left-0 right-0 z-50 overflow-hidden rounded-md border border-[#DDDAD2] border-t-2 border-t-[#B88928] bg-white shadow-[0_12px_28px_-6px_rgba(10,22,40,0.16)] ${
               openUpward ? "bottom-full mb-1.5" : "top-full mt-1.5"
             }`}
           >
-            {/* 2px Burnished Gold top accent bar */}
-            <div
-              className="h-[2px] w-full bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
-              aria-hidden="true"
-            />
-
-            <div className="custom-select-scroll max-h-60 overflow-y-auto p-1.5">
+            <div className="custom-select-scroll max-h-60 overflow-y-auto p-1">
               {options.map((option, idx) => {
                 const isSelected = option.value === value;
                 const isHighlighted = idx === highlightedIndex;
@@ -259,12 +253,12 @@ export function CustomSelect({
                     aria-selected={isSelected}
                     onMouseEnter={() => setHighlightedIndex(idx)}
                     onClick={() => selectOption(option.value)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left transition-colors ${
+                    className={`flex w-full items-center justify-between gap-3 rounded px-3 py-2.5 text-left transition-colors duration-150 ${
                       isSelected
-                        ? "bg-[#0C1B3A] text-white"
+                        ? "bg-[#0F2040] text-white"
                         : isHighlighted
-                          ? "bg-[#FBF6E9] text-[#0A162E]"
-                          : "text-[#0A162E] hover:bg-[#FBF6E9]"
+                          ? "bg-[#F1EFEA] text-[#0D172A]"
+                          : "text-[#0D172A] hover:bg-[#F1EFEA]"
                     }`}
                   >
                     <div className="min-w-0">
@@ -278,7 +272,7 @@ export function CustomSelect({
                       {option.sublabel && (
                         <p
                           className={`mt-0.5 truncate font-mono text-[11px] ${
-                            isSelected ? "text-[#E8C872]" : "text-[#64748B]"
+                            isSelected ? "text-[#E5C36E]" : "text-[#64748B]"
                           }`}
                         >
                           {option.sublabel}
@@ -287,7 +281,7 @@ export function CustomSelect({
                     </div>
 
                     {isSelected && (
-                      <Check className="h-4 w-4 shrink-0 text-[#E8C872]" />
+                      <Check className="h-4 w-4 shrink-0 text-[#E5C36E]" />
                     )}
                   </button>
                 );

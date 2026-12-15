@@ -55,7 +55,7 @@ export const courses: Course[] = [
     domain: "Programming & Core",
     shortHighlight: "C++ + Pointers + OOPs & STL",
     shortTagline:
-      "Master algorithmic thinking, pointers, memory management, and foundational problem-solving in C++.",
+      "Build solid algorithmic thinking, pointer memory fluency, and core problem-solving habits in C++.",
     duration: "10 Weeks",
     mode: "Classroom & Hybrid (Nigdi, Pune)",
     handsOnProjects: "25+ Logic Drills & 2 Mini Projects",
@@ -77,7 +77,7 @@ export const courses: Course[] = [
         topics: [
           "Call by value vs. call by reference",
           "1D/2D arrays, strings, and pointer arithmetic",
-          "Dynamic memory allocation with new & delete",
+          "Dynamic memory allocation with new and delete",
         ],
       },
       {
@@ -85,14 +85,14 @@ export const courses: Course[] = [
         topics: [
           "Classes, constructors, inheritance, and polymorphism",
           "Templates, vectors, maps, and sorting algorithms",
-          "Introductory Data Structures & technical interview prep",
+          "Introductory Data Structures and technical interview prep",
         ],
       },
     ],
     skillOutcomes: [
-      { before: "Struggling to trace nested loops or recursion", after: "Write dry-run verified algorithmic C++ solutions independently" },
-      { before: "Confused by pointers and dynamic memory leaks", after: "Reason clearly about stack/heap memory, references & STL containers" },
-      { before: "Hesitant in coding tests and viva questions", after: "Articulate time/space trade-offs in MNC technical rounds" },
+      { before: "Struggling to trace nested loops or recursion", after: "Write dry-run verified C++ solutions independently" },
+      { before: "Confused by pointers and dynamic memory leaks", after: "Reason clearly about stack/heap memory, references, and STL containers" },
+      { before: "Hesitant in coding tests and viva questions", after: "Explain time and space trade-offs in technical interviews" },
     ],
     projects: [
       {
@@ -112,7 +112,7 @@ export const courses: Course[] = [
       },
     ],
     tools: ["C++17", "GCC / MinGW", "VS Code", "Pointers & Memory", "STL Containers", "Git"],
-    careerRoles: ["Software Engineer Trainee", "Systems Programmer", "Campus Placement Ready", "Competitive Coding Base"],
+    careerRoles: ["Software Engineer Trainee", "Systems Programmer", "Campus Placement Candidate", "Competitive Coding Base"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "logic-building-with-cpp-syllabus.pdf",
@@ -123,7 +123,7 @@ export const courses: Course[] = [
     domain: "Programming & Core",
     shortHighlight: "Java + Spring + Spring Boot",
     shortTagline:
-      "Covers Core Java, OOPs architecture, JDBC, Spring, and Spring Boot microservices for enterprise roles.",
+      "Covers Core Java, OOP architecture, JDBC, Spring, and Spring Boot REST APIs for backend roles.",
     duration: "16 Weeks",
     mode: "Classroom & Hybrid (Nigdi, Pune)",
     handsOnProjects: "3 Enterprise Backend Projects",
@@ -153,19 +153,19 @@ export const courses: Course[] = [
         topics: [
           "Dependency Injection, IoC container, and Spring Data JPA",
           "Building RESTful APIs, validation, and global error handling",
-          "Capstone enterprise backend project with deployment walkthrough",
+          "Capstone backend project with deployment walkthrough",
         ],
       },
     ],
     skillOutcomes: [
-      { before: "Knowing Java syntax without OOP architecture clarity", after: "Design clean layered Spring Boot microservices & REST APIs" },
-      { before: "Unsure how databases connect cleanly to Java backends", after: "Persist relational schemas via JDBC, JPA & connection pools" },
-      { before: "Nervous about MNC Java technical interviews", after: "Defend Collections, multithreading & JUnit tests confidently" },
+      { before: "Knowing Java syntax without OOP architecture clarity", after: "Design clean layered Spring Boot services and REST APIs" },
+      { before: "Unsure how databases connect cleanly to Java backends", after: "Persist relational schemas via JDBC, JPA, and connection pools" },
+      { before: "Nervous about Java technical interviews", after: "Defend Collections, multithreading, and JUnit tests confidently" },
     ],
     projects: [
       {
         title: "Inventory & Order Management REST API",
-        summary: "Layered Spring Boot microservice with DTO validation, pagination, and MySQL JPA.",
+        summary: "Layered Spring Boot service with DTO validation, pagination, and MySQL JPA.",
         tech: ["Spring Boot", "Spring Data JPA", "MySQL"],
       },
       {
@@ -180,7 +180,7 @@ export const courses: Course[] = [
       },
     ],
     tools: ["Java 17+", "Spring Boot", "Spring Data JPA", "Maven", "MySQL", "Postman", "JUnit"],
-    careerRoles: ["Java Backend Developer", "Software Engineer (MNC)", "Spring Boot Microservices Dev", "Associate Systems Engineer"],
+    careerRoles: ["Java Backend Developer", "Software Engineer (MNC)", "Spring Boot API Developer", "Associate Systems Engineer"],
     includesCommunicationSkills: true,
     includesInternshipAndCertificate: true,
     syllabusFileName: "oops-enterprise-java-syllabus.pdf",
@@ -191,7 +191,7 @@ export const courses: Course[] = [
     domain: "Python & Data Analytics",
     shortHighlight: "Python + Pandas + Power BI + Tableau",
     shortTagline:
-      "Covers Python programming, Pandas, Power BI, Tableau, and executive Data Visualization dashboards.",
+      "Covers Python programming, Pandas data cleaning, Power BI DAX modeling, and Tableau executive dashboards.",
     duration: "14 Weeks",
     mode: "Classroom & Hybrid (Nigdi, Pune)",
     handsOnProjects: "4 Live BI Dashboards & EDA Suites",
@@ -226,9 +226,9 @@ export const courses: Course[] = [
       },
     ],
     skillOutcomes: [
-      { before: "Working only with manual spreadsheets", after: "Automate messy CSV/SQL cleaning pipelines in Python & Pandas" },
-      { before: "Building static basic charts without business context", after: "Architect star-schema Power BI & Tableau KPI dashboards with DAX" },
-      { before: "Difficulty explaining metrics to stakeholders", after: "Present executive data stories in mock BI client demos" },
+      { before: "Working only with manual spreadsheets", after: "Automate messy CSV and SQL cleaning pipelines in Python and Pandas" },
+      { before: "Building static basic charts without business context", after: "Architect star-schema Power BI and Tableau KPI dashboards with DAX" },
+      { before: "Difficulty explaining metrics to stakeholders", after: "Present clear data findings in mock BI client reviews" },
     ],
     projects: [
       {
@@ -259,7 +259,7 @@ export const courses: Course[] = [
     domain: "Web & Mobile Engineering",
     shortHighlight: "HTML5 + CSS3 + Modern JS + React.js",
     shortTagline:
-      "Build responsive production web applications with HTML5, CSS3, modern JavaScript, and React.js.",
+      "Build responsive web applications from scratch using semantic HTML5, CSS3, modern JavaScript, and React.js.",
     duration: "16 Weeks",
     mode: "Classroom & Hybrid (Nigdi, Pune)",
     handsOnProjects: "4 Responsive Web Apps & Capstone",
@@ -294,8 +294,8 @@ export const courses: Course[] = [
       },
     ],
     skillOutcomes: [
-      { before: "Copy-pasting CSS without responsive grid mastery", after: "Craft accessible semantic HTML5, Flexbox, Grid & Tailwind UIs" },
-      { before: "Confused by async JavaScript & React state bugs", after: "Build modular React.js SPAs with clean hooks & REST flows" },
+      { before: "Copy-pasting CSS without responsive grid mastery", after: "Write accessible semantic HTML5, Flexbox, Grid, and Tailwind layouts" },
+      { before: "Confused by async JavaScript and React state bugs", after: "Build modular React.js SPAs with clean hooks and REST flows" },
       { before: "Zero live portfolio projects for recruiters", after: "Ship deployed GitHub web apps reviewed by senior mentors" },
     ],
     projects: [
@@ -311,7 +311,7 @@ export const courses: Course[] = [
       },
       {
         title: "Developer Portfolio & Case Study Hub",
-        summary: "Responsive grid architecture with clean UI polish and deployment pipeline.",
+        summary: "Responsive grid layout with clean UI structure and deployment pipeline.",
         tech: ["CSS Grid", "Flexbox", "Git"],
       },
     ],
@@ -327,7 +327,7 @@ export const courses: Course[] = [
     domain: "Web & Mobile Engineering",
     shortHighlight: "TypeScript + RxJS + Enterprise Angular",
     shortTagline:
-      "Architect scalable enterprise single-page applications using TypeScript, RxJS, and Angular.",
+      "Architect structured single-page web applications using TypeScript, RxJS observables, and Angular.",
     duration: "12 Weeks",
     mode: "Classroom & Hybrid (Nigdi, Pune)",
     handsOnProjects: "3 Enterprise SPA Modules",
@@ -362,8 +362,8 @@ export const courses: Course[] = [
       },
     ],
     skillOutcomes: [
-      { before: "Unfamiliar with TypeScript strict enterprise patterns", after: "Architect typed standalone Angular modules, guards & interceptors" },
-      { before: "Struggling with async streams & nested callbacks", after: "Compose clean RxJS pipelines and custom reactive form validators" },
+      { before: "Unfamiliar with TypeScript strict enterprise patterns", after: "Structure typed standalone Angular modules, guards, and interceptors" },
+      { before: "Struggling with async streams and nested callbacks", after: "Compose clean RxJS pipelines and custom reactive form validators" },
       { before: "No unit testing or enterprise admin UI experience", after: "Deliver Jasmine-tested Angular Material dashboards" },
     ],
     projects: [
@@ -395,7 +395,7 @@ export const courses: Course[] = [
     domain: "Web & Mobile Engineering",
     shortHighlight: "Kotlin/Java + MVVM + Room & Retrofit",
     shortTagline:
-      "Design and publish native Android apps with Kotlin/Java, Material UI, REST APIs, and local storage.",
+      "Design and publish native Android apps with Kotlin or Java, Material UI, Retrofit APIs, and Room storage.",
     duration: "14 Weeks",
     mode: "Classroom & Hybrid (Nigdi, Pune)",
     handsOnProjects: "2 Play-Ready Native Android Apps",
@@ -430,7 +430,7 @@ export const courses: Course[] = [
       },
     ],
     skillOutcomes: [
-      { before: "Only building single-screen tutorial Android layouts", after: "Architect multi-screen Material UI apps with clean Jetpack MVVM" },
+      { before: "Only building single-screen tutorial Android layouts", after: "Structure multi-screen Material UI apps with clean Jetpack MVVM" },
       { before: "Apps crashing on rotation or lacking offline sync", after: "Persist data offline with Room SQLite and sync via Retrofit" },
       { before: "Unsure how release builds reach Play Console", after: "Sign production AAB bundles and pass QA checklists" },
     ],
@@ -463,7 +463,7 @@ export const courses: Course[] = [
     domain: "Database Engineering",
     shortHighlight: "MySQL CLI + Joins + Query Tuning",
     shortTagline:
-      "Hands-on command-line MySQL mastery covering schema normalization, complex joins, and query optimization.",
+      "Hands-on command-line MySQL training covering schema normalization, complex joins, and EXPLAIN query tuning.",
     duration: "8 Weeks",
     mode: "Classroom & Hybrid (Nigdi, Pune)",
     handsOnProjects: "2 Production Schema & Tuning Labs",
@@ -498,9 +498,9 @@ export const courses: Course[] = [
       },
     ],
     skillOutcomes: [
-      { before: "Relying only on GUI tools for basic SQL queries", after: "Execute 3NF schema modeling & complex joins fluently on MySQL CLI" },
-      { before: "Writing slow queries without understanding indexes", after: "Diagnose bottlenecks with EXPLAIN plans & composite B-Tree indexes" },
-      { before: "Avoiding stored procedures, triggers & transactions", after: "Implement ACID-safe ledger procedures and automated backups" },
+      { before: "Relying only on GUI tools for basic SQL queries", after: "Execute 3NF schema modeling and complex joins fluently on MySQL CLI" },
+      { before: "Writing slow queries without understanding indexes", after: "Diagnose bottlenecks with EXPLAIN plans and composite B-Tree indexes" },
+      { before: "Avoiding stored procedures, triggers, and transactions", after: "Implement ACID-safe ledger procedures and automated backups" },
     ],
     projects: [
       {

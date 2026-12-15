@@ -20,7 +20,7 @@ export const alumni: AlumniProfile[] = [
     portraitImage:
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
     quote:
-      "Skylark's emphasis on core logic and Spring Boot project architecture prepared me for day-one enterprise delivery.",
+      "Skylark's focus on core Java logic and Spring Boot project layering prepared me for day-one project work at TCS.",
   },
   {
     id: "alm-2",
@@ -32,7 +32,7 @@ export const alumni: AlumniProfile[] = [
     portraitImage:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     quote:
-      "Presenting live Power BI dashboards during the internship phase built the confidence to lead client demos at Infosys.",
+      "Presenting Power BI dashboards during the internship sprint gave me the confidence to handle client reporting reviews at Infosys.",
   },
   {
     id: "alm-3",
@@ -44,7 +44,7 @@ export const alumni: AlumniProfile[] = [
     portraitImage:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
     quote:
-      "Learning clean JavaScript and React patterns with real code reviews gave me a smooth transition from college to production.",
+      "Writing clean JavaScript and React components with weekly trainer code reviews made the shift from college to production smooth.",
   },
   {
     id: "alm-4",
@@ -56,7 +56,7 @@ export const alumni: AlumniProfile[] = [
     portraitImage:
       "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
     quote:
-      "Every trainer spoke from hands-on industry experience, helping me avoid common pitfalls during technical interviews.",
+      "Every trainer taught from practical production experience, helping me avoid common mistakes during technical interviews.",
   },
   {
     id: "alm-5",
@@ -68,7 +68,7 @@ export const alumni: AlumniProfile[] = [
     portraitImage:
       "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
     quote:
-      "Understanding indexing and query execution plans in MySQL CLI made me stand out immediately in backend technical rounds.",
+      "Understanding B-Tree indexing and EXPLAIN plans directly inside the MySQL CLI helped me clear backend technical rounds quickly.",
   },
   {
     id: "alm-6",
@@ -80,6 +80,6 @@ export const alumni: AlumniProfile[] = [
     portraitImage:
       "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
     quote:
-      "From writing my first C++ loop to shipping an Android capstone, Skylark mentored both my technical depth and communication.",
+      "From writing my first C++ loop to shipping a Room-backed Android app, Skylark guided both my coding habits and interview speaking.",
   },
 ];

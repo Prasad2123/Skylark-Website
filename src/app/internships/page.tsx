@@ -11,74 +11,70 @@ import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 export const metadata: Metadata = {
   title: "Internships & Verified Certification | Skylark Computer",
   description:
-    "Domain-specific live software internships in Web, Java/Spring Boot, Python & BI Analytics, Android, and MySQL CLI with mentor code reviews and verified certificates.",
+    "Domain-specific software internships in Web, Java/Spring Boot, Python & BI Analytics, Android, and MySQL CLI with mentor code reviews and verified certificates.",
 };
 
 export default function InternshipsPage() {
   return (
     <>
-      {/* Section 1: Internships Hero & Live Project Metrics */}
-      <section className="relative overflow-hidden border-b border-[#E3E0D8] bg-white py-12 sm:py-16">
-        <div
-          className="pointer-events-none absolute inset-0 bg-engineering-grid opacity-55 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_80%)]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Section 1: Editorial Internships Header */}
+      <section className="border-b border-[#DDDAD2] bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-                APPLIED DOMAIN INTERNSHIPS // CERTIFICATION
-              </span>
-              <h1 className="mt-2 font-heading text-3xl font-extrabold leading-[1.12] text-[#0A162E] sm:text-4xl">
-                Turn Course Knowledge Into Audited Production Projects
+              <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+                01 / DOMAIN INTERNSHIPS
+              </p>
+              <h1 className="mt-2 font-heading text-3xl font-extrabold text-[#0D172A] sm:text-4xl">
+                Turn Classroom Learning Into Reviewed Software Projects
               </h1>
-              <p className="mt-3 max-w-2xl text-base text-[#3D4B63]">
-                At Skylark Computer, training never stops at textbook examples.
-                Every learner completes a guided domain internship graded by
-                practitioners before stepping into MNC interviews.
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#334155]">
+                At Skylark Computer, training does not end with syntax quizzes.
+                Every learner finishes a multi-week domain internship reviewed by
+                faculty mentors before sitting for technical interviews.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/contact#register"
                   prefetch={true}
-                  className="btn-navy btn-gold-sheen group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+                  className="btn-navy inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold"
                 >
                   <span>Apply for Upcoming Sprint</span>
-                  <ArrowRight className="h-4 w-4 text-[#E8C872] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 text-[#E5C36E]" />
                 </Link>
                 <Link
                   href="/courses"
                   prefetch={true}
-                  className="inline-flex items-center rounded-xl border border-[#0C1B3A]/25 bg-white px-5 py-3 text-sm font-semibold text-[#0C1B3A] transition-colors hover:border-[#C89B3C] hover:bg-[#FBF6E9]"
+                  className="inline-flex items-center rounded-md border border-[#DDDAD2] bg-white px-5 py-3 text-sm font-semibold text-[#0F2040] transition-colors hover:border-[#B88928]"
                 >
                   Explore Domain Tracks
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 lg:col-span-5">
-              <div className="card-editorial rounded-2xl border-t-2 border-t-[#C89B3C]/65 p-4">
-                <p className="font-mono text-2xl font-extrabold text-[#0C1B3A]">
+            <div className="grid grid-cols-3 divide-x divide-[#DDDAD2] border-y border-[#DDDAD2] bg-[#F9F8F5] py-4 lg:col-span-5">
+              <div className="px-4">
+                <p className="font-mono text-2xl font-bold text-[#0D172A]">
                   <AnimatedCounter target={1500} suffix="+" />
                 </p>
                 <p className="mt-1 text-xs text-[#64748B]">
-                  Live Projects Delivered
+                  Projects Completed
                 </p>
               </div>
-              <div className="card-editorial rounded-2xl border-t-2 border-t-[#C89B3C]/65 p-4">
-                <p className="font-mono text-2xl font-extrabold text-[#7D5B14]">
+              <div className="px-4">
+                <p className="font-mono text-2xl font-bold text-[#9E731D]">
                   <AnimatedCounter target={5} />
                 </p>
                 <p className="mt-1 text-xs text-[#64748B]">
-                  Core Tech Domains
+                  Technical Domains
                 </p>
               </div>
-              <div className="card-editorial rounded-2xl border-t-2 border-t-[#C89B3C]/65 p-4">
-                <p className="font-mono text-2xl font-extrabold text-[#0C1B3A]">
+              <div className="px-4">
+                <p className="font-mono text-2xl font-bold text-[#0D172A]">
                   <AnimatedCounter target={100} suffix="%" />
                 </p>
                 <p className="mt-1 text-xs text-[#64748B]">
-                  Mentor Code-Reviewed
+                  Code-Reviewed
                 </p>
               </div>
             </div>
@@ -89,16 +85,16 @@ export default function InternshipsPage() {
       {/* Section 2: Interactive Domain Internship Explorer */}
       <DomainInternshipTabs />
 
-      {/* Section 3: 4-Sprint Execution Workflow */}
+      {/* Section 3: 4-Week Execution Workflow */}
       <SprintTimeline />
 
-      {/* Section 4: Crown Jewel 3D-Hover Verified Certificate Showcase */}
+      {/* Section 4: Verified Certificate Specimen */}
       <CertificateShowcase />
 
-      {/* Section 5: Evaluation Rubric & Mentor Grading Criteria */}
+      {/* Section 5: Evaluation Rubric */}
       <EvaluationRubric />
 
-      {/* Section 6: Internship Program FAQs */}
+      {/* Section 6: Internship FAQs */}
       <InternshipFaqAccordion />
     </>
   );

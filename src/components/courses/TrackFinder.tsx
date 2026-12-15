@@ -1,47 +1,46 @@
 "use client";
 
-import { BarChart3, Code2, Compass, Database, Globe } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { CourseDomain } from "@/data/courses";
 
 export type DomainFilter = "All Courses" | CourseDomain;
 
 interface GoalOption {
+  index: string;
   title: string;
   subtitle: string;
   domain: CourseDomain;
-  badge: string;
-  icon: typeof Code2;
+  tag: string;
 }
 
 const GOAL_OPTIONS: GoalOption[] = [
   {
+    index: "01",
     title: "Enterprise Backend & Java",
-    subtitle: "OOPs, Collections, JDBC, Spring & Spring Boot APIs",
+    subtitle: "OOPs, Collections, JDBC, Spring, and Spring Boot APIs",
     domain: "Programming & Core",
-    badge: "MNC BACKEND",
-    icon: Code2,
+    tag: "Core & Backend",
   },
   {
+    index: "02",
     title: "Data Analytics & BI",
-    subtitle: "Python, Pandas, Power BI DAX & Tableau Dashboards",
+    subtitle: "Python, Pandas, Power BI DAX, and Tableau dashboards",
     domain: "Python & Data Analytics",
-    badge: "ANALYTICS",
-    icon: BarChart3,
+    tag: "Analytics & BI",
   },
   {
+    index: "03",
     title: "Modern Web & Mobile Apps",
-    subtitle: "HTML5, React.js, Angular SPA & Native Android Studio",
+    subtitle: "HTML5, React.js, Angular SPA, and native Android Studio",
     domain: "Web & Mobile Engineering",
-    badge: "FRONTEND & APP",
-    icon: Globe,
+    tag: "Frontend & Mobile",
   },
   {
-    title: "Core Programming & Database",
-    subtitle: "C++ Logic Building, MySQL CLI Joins, Indexing & Views",
+    index: "04",
+    title: "Database Engineering",
+    subtitle: "MySQL CLI, 3NF schemas, complex joins, and EXPLAIN tuning",
     domain: "Database Engineering",
-    badge: "FOUNDATION & SQL",
-    icon: Database,
+    tag: "SQL Terminal",
   },
 ];
 
@@ -64,24 +63,23 @@ export function TrackFinder({
   };
 
   return (
-    <section className="border-b border-[#E3E0D8] bg-[#F8F7F4] py-10 sm:py-12">
+    <section className="border-b border-[#DDDAD2] bg-[#F9F8F5] py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-                <Compass className="h-3.5 w-3.5 text-[#C89B3C]" />
-                TRACK RECOMMENDER
-              </span>
-              <h2 className="mt-1.5 font-heading text-xl font-extrabold text-[#0A162E] sm:text-2xl">
-                Find Your Ideal Career Track
+              <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+                02 / PICK BY GOAL
+              </p>
+              <h2 className="mt-2 font-heading text-xl font-extrabold text-[#0D172A] sm:text-2xl">
+                Choose a Technical Direction
               </h2>
             </div>
             {selectedDomain !== "All Courses" && (
               <button
                 type="button"
                 onClick={() => onSelectDomain("All Courses")}
-                className="self-start rounded-lg border border-[#E3E0D8] bg-white px-3 py-1.5 font-mono text-xs font-semibold text-[#0C1B3A] transition-colors hover:border-[#C89B3C] hover:bg-[#FBF6E9]"
+                className="self-start rounded-md border border-[#DDDAD2] bg-white px-3 py-1.5 font-mono text-xs font-semibold text-[#0F2040] transition-colors hover:border-[#B88928]"
               >
                 Show All Courses
               </button>
@@ -89,54 +87,46 @@ export function TrackFinder({
           </div>
         </Reveal>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {GOAL_OPTIONS.map((goal, idx) => {
-            const Icon = goal.icon;
+        <div className="mt-6 grid divide-y divide-[#DDDAD2] overflow-hidden rounded-md border border-[#DDDAD2] bg-white sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+          {GOAL_OPTIONS.map((goal) => {
             const isSelected = selectedDomain === goal.domain;
             return (
-              <Reveal key={goal.title} delayMs={idx * 45}>
-                <button
-                  type="button"
-                  onClick={() => handleSelect(goal.domain)}
-                  className={`flex h-full w-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-200 ${
-                    isSelected
-                      ? "border-[#C89B3C] bg-[#FBF6E9] shadow-card-hover"
-                      : "border-[#E3E0D8] bg-white shadow-card hover:-translate-y-0.5 hover:border-[#C89B3C]/60 hover:shadow-card-hover"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
-                          isSelected
-                            ? "border-[#C89B3C] bg-[#0C1B3A] text-[#E8C872]"
-                            : "border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C]"
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="rounded-md border border-[#E9D7AD] bg-[#FBF6E9] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7D5B14]">
-                        {goal.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3.5 font-heading text-base font-bold text-[#0A162E]">
-                      {goal.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#3D4B63]">
-                      {goal.subtitle}
-                    </p>
+              <button
+                key={goal.title}
+                type="button"
+                onClick={() => handleSelect(goal.domain)}
+                className={`flex h-full w-full flex-col justify-between p-5 text-left transition-colors duration-150 ${
+                  isSelected
+                    ? "border-t-2 border-t-[#B88928] bg-[#F1EFEA]"
+                    : "bg-white hover:bg-[#F9F8F5]"
+                }`}
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-mono text-lg font-bold text-[#B88928]">
+                      {goal.index}
+                    </span>
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+                      {goal.tag}
+                    </span>
                   </div>
 
-                  <span
-                    className={`mt-4 inline-flex font-mono text-[11px] font-semibold ${
-                      isSelected ? "text-[#0C1B3A]" : "text-[#64748B]"
-                    }`}
-                  >
-                    {isSelected ? "FILTER ACTIVE ✓" : "FILTER TRACK →"}
-                  </span>
-                </button>
-              </Reveal>
+                  <h3 className="mt-3 font-heading text-base font-bold text-[#0D172A]">
+                    {goal.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#334155]">
+                    {goal.subtitle}
+                  </p>
+                </div>
+
+                <span
+                  className={`mt-4 inline-flex font-mono text-[11px] font-bold uppercase tracking-wider ${
+                    isSelected ? "text-[#9E731D]" : "text-[#0F2040]"
+                  }`}
+                >
+                  {isSelected ? "Filter Active ✓" : "Filter Track →"}
+                </span>
+              </button>
             );
           })}
         </div>

@@ -19,7 +19,7 @@ export function Reveal({
   children,
   className = "",
   delayMs = 0,
-  yOffset = 18,
+  yOffset = 6,
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
@@ -31,9 +31,9 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.55,
+        duration: 0.28,
         delay: delayMs / 1000,
         ease: LUXURY_EASE,
       }}
@@ -48,18 +48,18 @@ const staggerContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.07,
+      staggerChildren: 0.05,
     },
   },
 };
 
 const staggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 6 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.52,
+      duration: 0.25,
       ease: LUXURY_EASE,
     },
   },
@@ -83,7 +83,7 @@ export function StaggerGroup({
       variants={staggerContainerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.1 }}
       className={className}
     >
       {children}

@@ -3,32 +3,12 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  BarChart3,
-  Clock,
-  Code2,
-  Database,
-  Download,
-  Globe,
-  Layers,
-  MapPin,
-  Search,
-} from "lucide-react";
-import { LUXURY_EASE, Reveal } from "@/components/ui/MotionPrimitives";
+import { ArrowRight, Download, Search } from "lucide-react";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import { useSyllabusModal } from "@/context/SyllabusContext";
 import { COURSE_DOMAINS, CourseDomain, courses } from "@/data/courses";
 
 type DomainFilter = "All Programs" | CourseDomain;
-
-const DOMAIN_ICONS: Record<DomainFilter, typeof Layers> = {
-  "All Programs": Layers,
-  "Programming & Core": Code2,
-  "Python & Data Analytics": BarChart3,
-  "Web & Mobile Engineering": Globe,
-  "Database Engineering": Database,
-};
 
 export function CourseExplorer() {
   const router = useRouter();
@@ -70,21 +50,23 @@ export function CourseExplorer() {
   const domainOptions: DomainFilter[] = ["All Programs", ...COURSE_DOMAINS];
 
   return (
-    <section id="course-explorer" className="bg-[#F8F7F4] py-16 sm:py-20">
+    <section
+      id="course-explorer"
+      className="border-b border-[#DDDAD2] bg-white py-16 sm:py-20"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-                CAREER-FOCUSED CURRICULUM
-              </span>
-              <h2 className="mt-2 font-heading text-2xl font-extrabold leading-[1.15] text-[#0A162E] sm:text-3xl">
-                Explore Industry-Aligned Courses
+              <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+                01 / ACADEMIC PROGRAMS
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0D172A] sm:text-3xl">
+                Structured Courses Built Around Live Code
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-[#3D4B63] sm:text-base">
-                Choose a domain to browse structured tracks. Every program
-                includes communication coaching and a verified domain
-                internship.
+              <p className="mt-2 max-w-2xl text-sm text-[#334155] sm:text-base">
+                Filter by domain or search a technology. Every track includes
+                weekly communication practice and a guided domain internship.
               </p>
             </div>
 
@@ -96,7 +78,7 @@ export function CourseExplorer() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search C++, Java, Power BI, React..."
                 aria-label="Search courses"
-                className="w-full rounded-xl border border-[#E3E0D8] bg-white py-2.5 pl-10 pr-4 text-sm text-[#0A162E] shadow-card placeholder:text-[#64748B] transition-all focus:border-[#0C1B3A] focus:outline-none focus:ring-4 focus:ring-[#C89B3C]/15"
+                className="w-full rounded-md border border-[#DDDAD2] bg-[#F9F8F5] py-2.5 pl-10 pr-4 text-sm text-[#0D172A] placeholder:text-[#64748B] transition-colors focus:border-[#0F2040] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -104,46 +86,28 @@ export function CourseExplorer() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <aside className="min-w-0 lg:col-span-3" aria-label="Course Domains">
-            <div className="rounded-2xl border border-[#E3E0D8] bg-white p-3 shadow-card">
-              <p className="px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                DOMAINS
+            <div className="rounded-md border border-[#DDDAD2] bg-[#F9F8F5] p-3">
+              <p className="px-2.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+                Domains
               </p>
-              <div className="mt-1 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+              <div className="mt-1 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
                 {domainOptions.map((domain) => {
                   const active = selectedDomain === domain;
-                  const Icon = DOMAIN_ICONS[domain];
                   return (
                     <button
                       key={domain}
                       type="button"
                       onClick={() => setSelectedDomain(domain)}
-                      className={`relative flex shrink-0 items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                      className={`flex shrink-0 items-center justify-between gap-3 rounded px-3 py-2.5 text-left text-sm transition-colors duration-150 ${
                         active
-                          ? "font-bold text-[#0C1B3A]"
-                          : "text-[#3D4B63] hover:bg-[#F8F7F4] hover:text-[#0A162E]"
+                          ? "border-l-2 border-l-[#B88928] bg-white font-bold text-[#0D172A]"
+                          : "font-medium text-[#334155] hover:bg-white hover:text-[#0D172A]"
                       }`}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="home-domain-active"
-                          transition={{ duration: 0.24, ease: LUXURY_EASE }}
-                          className="absolute inset-0 rounded-xl border-l-[3px] border-l-[#C89B3C] bg-[#FBF6E9]"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="relative z-10 flex items-center gap-2.5">
-                        <Icon
-                          className={`h-4 w-4 shrink-0 ${
-                            active ? "text-[#C89B3C]" : "text-[#64748B]"
-                          }`}
-                        />
-                        <span>{domain}</span>
-                      </span>
+                      <span>{domain}</span>
                       <span
-                        className={`relative z-10 rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${
-                          active
-                            ? "border border-[#E9D7AD] bg-white text-[#7D5B14] shadow-sm"
-                            : "bg-[#F1EFEA] text-[#3D4B63]"
+                        className={`font-mono text-xs ${
+                          active ? "font-bold text-[#9E731D]" : "text-[#64748B]"
                         }`}
                       >
                         {domainCounts[domain]}
@@ -157,11 +121,11 @@ export function CourseExplorer() {
 
           <div className="min-w-0 lg:col-span-9">
             {filteredCourses.length === 0 ? (
-              <div className="rounded-2xl border border-[#E3E0D8] bg-white p-12 text-center shadow-card">
-                <p className="font-heading text-lg font-bold text-[#0A162E]">
+              <div className="rounded-md border border-[#DDDAD2] bg-[#F9F8F5] p-12 text-center">
+                <p className="font-heading text-lg font-bold text-[#0D172A]">
                   No matching courses found
                 </p>
-                <p className="mt-1 text-sm text-[#3D4B63]">
+                <p className="mt-1 text-sm text-[#334155]">
                   Try clearing your search or switching back to All Programs.
                 </p>
                 <button
@@ -170,7 +134,7 @@ export function CourseExplorer() {
                     setSelectedDomain("All Programs");
                     setSearchQuery("");
                   }}
-                  className="btn-navy mt-4 rounded-xl px-4 py-2 text-sm font-semibold"
+                  className="btn-navy mt-4 rounded-md px-4 py-2 text-sm font-semibold"
                 >
                   Reset Filters
                 </button>
@@ -178,7 +142,7 @@ export function CourseExplorer() {
             ) : (
               <div className="grid gap-6 sm:grid-cols-2">
                 {filteredCourses.map((course, idx) => (
-                  <Reveal key={course.slug} delayMs={(idx % 4) * 55}>
+                  <Reveal key={course.slug} delayMs={(idx % 4) * 40}>
                     <article
                       onClick={() => router.push(`/courses/${course.slug}`)}
                       onKeyDown={(e) => {
@@ -190,51 +154,41 @@ export function CourseExplorer() {
                       tabIndex={0}
                       role="link"
                       aria-label={`View ${course.title}`}
-                      className="card-editorial group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#C89B3C]"
+                      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-md border border-[#DDDAD2] bg-white transition-colors duration-150 hover:border-[#B88928] focus:outline-none focus:ring-2 focus:ring-[#B88928]"
                     >
-                      <div className="relative aspect-video w-full overflow-hidden bg-[#F1EFEA]">
+                      <div className="aspect-video w-full overflow-hidden border-b border-[#DDDAD2] bg-[#F1EFEA]">
                         <img
                           src={course.thumbnailImage}
                           alt={course.title}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                          className="h-full w-full object-cover"
                         />
-                        <div
-                          className="absolute inset-0 bg-gradient-to-t from-[#060E1F]/60 via-transparent to-transparent"
-                          aria-hidden="true"
-                        />
-                        <span className="absolute left-3 top-3 rounded-full border border-[#C89B3C]/45 bg-[#0C1B3A]/90 px-3 py-1 font-mono text-[11px] font-medium text-[#E8C872] backdrop-blur-md">
-                          {course.domain}
-                        </span>
                       </div>
 
                       <div className="flex flex-1 flex-col p-5 sm:p-6">
-                        <h3 className="font-heading text-xl font-bold text-[#0A162E] transition-colors group-hover:text-[#0C1B3A]">
+                        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9E731D]">
+                          {course.domain}
+                        </p>
+                        <h3 className="mt-1.5 font-heading text-xl font-bold text-[#0D172A] transition-colors group-hover:text-[#0F2040]">
                           {course.title}
                         </h3>
-                        <p className="mt-1 text-xs font-medium text-[#7D5B14]">
+                        <p className="mt-1 text-xs font-medium text-[#334155]">
                           {course.shortHighlight}
                         </p>
 
-                        <div className="mt-3 flex flex-wrap items-center gap-4 font-mono text-xs font-medium text-[#64748B]">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Clock className="h-3.5 w-3.5 text-[#C89B3C]" />
-                            {course.duration.toUpperCase()}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <MapPin className="h-3.5 w-3.5 text-[#0C1B3A]" />
-                            Classroom &amp; Hybrid
-                          </span>
-                        </div>
+                        <p className="mt-3 font-mono text-xs text-[#64748B]">
+                          {course.duration} &nbsp;|&nbsp; Classroom &amp; Hybrid
+                          &nbsp;|&nbsp; Nigdi Campus
+                        </p>
 
-                        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#3D4B63]">
+                        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#334155]">
                           {course.shortTagline}
                         </p>
 
-                        <div className="mt-5 border-t border-[#F1EFEA] pt-3.5">
-                          <p className="text-xs font-medium text-[#64748B]">
-                            Includes Soft Skills &amp; Internship ·{" "}
-                            <span className="font-semibold text-[#0A162E]">
+                        <div className="mt-5 border-t border-[#DDDAD2] pt-4">
+                          <p className="text-xs text-[#64748B]">
+                            Includes Soft Skills &amp; Internship &nbsp;|&nbsp;{" "}
+                            <span className="font-semibold text-[#0D172A]">
                               {course.handsOnProjects}
                             </span>
                           </p>
@@ -244,10 +198,10 @@ export function CourseExplorer() {
                               href={`/courses/${course.slug}`}
                               prefetch={true}
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#0C1B3A]/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#0C1B3A] transition-all duration-200 hover:border-[#C89B3C] hover:bg-[#FBF6E9] active:scale-[0.97]"
+                              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-[#DDDAD2] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F2040] transition-colors duration-150 hover:border-[#B88928]"
                             >
                               View Details
-                              <ArrowRight className="h-4 w-4 text-[#C89B3C]" />
+                              <ArrowRight className="h-4 w-4 text-[#B88928]" />
                             </Link>
                             <button
                               type="button"
@@ -256,9 +210,9 @@ export function CourseExplorer() {
                                 e.preventDefault();
                                 openSyllabusModal(course);
                               }}
-                              className="btn-navy btn-gold-sheen inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                              className="btn-navy inline-flex items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-semibold"
                             >
-                              <Download className="h-4 w-4 text-[#E8C872]" />
+                              <Download className="h-4 w-4 text-[#E5C36E]" />
                               Syllabus
                             </button>
                           </div>

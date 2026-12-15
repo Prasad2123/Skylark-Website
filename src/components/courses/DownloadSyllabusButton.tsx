@@ -19,8 +19,8 @@ export function DownloadSyllabusButton({
 
   const buttonClasses =
     variant === "primary"
-      ? "btn-navy btn-gold-sheen inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
-      : "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#0C1B3A]/25 bg-white px-5 py-3 text-sm font-semibold text-[#0C1B3A] transition-all duration-200 hover:border-[#C89B3C] hover:bg-[#FBF6E9] active:scale-[0.97]";
+      ? "btn-navy inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold"
+      : "inline-flex w-full items-center justify-center gap-2 rounded-md border border-[#DDDAD2] bg-white px-5 py-3 text-sm font-semibold text-[#0F2040] transition-colors duration-150 hover:border-[#B88928]";
 
   return (
     <button
@@ -32,7 +32,7 @@ export function DownloadSyllabusButton({
       }}
       className={buttonClasses}
     >
-      <Download className="h-4 w-4" />
+      <Download className="h-4 w-4 text-[#E5C36E]" />
       {label}
     </button>
   );

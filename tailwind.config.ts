@@ -9,27 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ivoryCanvas: "#F8F7F4",
+        ivoryCanvas: "#F9F8F5",
         ivorySoft: "#F1EFEA",
         navy: {
-          abyss: "#060E1F",
-          royal: "#0C1B3A",
-          slate: "#152952",
+          abyss: "#0A1628",
+          royal: "#0F2040",
+          slate: "#182F59",
+          border: "#23334F",
         },
         gold: {
-          DEFAULT: "#C89B3C",
-          antique: "#A97E24",
-          champagne: "#E8C872",
-          tint: "#FBF6E9",
-          tintBorder: "#E9D7AD",
-          bronze: "#7D5B14",
+          DEFAULT: "#B88928",
+          antique: "#9E731D",
+          champagne: "#E5C36E",
+          tint: "#F9F8F5",
+          tintBorder: "#DDDAD2",
+          bronze: "#8A6518",
         },
         ink: {
-          DEFAULT: "#0A162E",
-          body: "#3D4B63",
+          DEFAULT: "#0D172A",
+          body: "#334155",
           muted: "#64748B",
         },
-        borderSoft: "#E3E0D8",
+        borderSoft: "#DDDAD2",
       },
       fontFamily: {
         sans: ["var(--font-plus-jakarta)", "system-ui", "sans-serif"],
@@ -46,11 +47,6 @@ const config: Config = {
           "SFMono-Regular",
           "monospace",
         ],
-      },
-      boxShadow: {
-        card: "var(--shadow-card)",
-        "card-hover": "var(--shadow-card-hover)",
-        "dark-card": "var(--shadow-dark-card)",
       },
     },
   },

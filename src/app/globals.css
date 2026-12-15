@@ -6,9 +6,6 @@
   --font-outfit: "Outfit Variable", "Outfit", system-ui, sans-serif;
   --font-plus-jakarta: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-jetbrains-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --shadow-card: 0 1px 2px rgba(6, 14, 31, 0.05), 0 6px 18px -4px rgba(6, 14, 31, 0.05);
-  --shadow-card-hover: 0 18px 38px -10px rgba(6, 14, 31, 0.14), 0 4px 12px -2px rgba(200, 155, 60, 0.14);
-  --shadow-dark-card: 0 16px 40px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(232, 200, 114, 0.15);
 }
 
 @layer base {
@@ -20,16 +17,16 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #F8F7F4;
-    color: #0A162E;
+    background-color: #F9F8F5;
+    color: #0D172A;
     -webkit-text-size-adjust: 100%;
     scrollbar-width: thin;
-    scrollbar-color: #0C1B3A #F1EFEA;
+    scrollbar-color: #0F2040 #F1EFEA;
   }
 
   body {
-    background-color: #F8F7F4;
-    color: #3D4B63;
+    background-color: #F9F8F5;
+    color: #334155;
     font-family: var(--font-plus-jakarta), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -38,8 +35,8 @@
   }
 
   ::selection {
-    background-color: #E8C872;
-    color: #060E1F;
+    background-color: #E5C36E;
+    color: #0A1628;
   }
 
   ::-webkit-scrollbar {
@@ -52,13 +49,13 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #0C1B3A;
-    border-radius: 9999px;
+    background: #0F2040;
+    border-radius: 4px;
     border: 1.5px solid #F1EFEA;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #C89B3C;
+    background: #B88928;
   }
 
   img,
@@ -71,9 +68,9 @@
   h1,
   h2 {
     font-family: var(--font-outfit), var(--font-plus-jakarta), system-ui, sans-serif;
-    color: #0A162E;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    color: #0D172A;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
     overflow-wrap: break-word;
   }
 
@@ -82,130 +79,50 @@
   h5,
   h6 {
     font-family: var(--font-outfit), var(--font-plus-jakarta), system-ui, sans-serif;
-    color: #0A162E;
-    letter-spacing: -0.02em;
+    color: #0D172A;
+    letter-spacing: -0.015em;
     overflow-wrap: break-word;
   }
 }
 
-/* Subtle architectural grid texture */
-.bg-engineering-grid {
-  background-image:
-    linear-gradient(to right, rgba(12, 27, 58, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(12, 27, 58, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(200, 155, 60, 0.2) 1.15px, transparent 1.15px);
-  background-size: 24px 24px;
-}
-
-/* Dark Sovereign Navy spotlight & gold hairline divider */
-.bg-sovereign-band {
-  background-color: #060E1F;
-  background-image: radial-gradient(
-    ellipse 65% 45% at 50% 0%,
-    rgba(200, 155, 60, 0.14),
-    transparent 70%
-  );
-}
-
-.gold-hairline-top {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(232, 200, 114, 0.48),
-    transparent
-  );
-}
-
-/* Sovereign Light Card */
-.card-editorial {
-  background-color: #FFFFFF;
-  border: 1px solid #E3E0D8;
-  box-shadow: var(--shadow-card);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card-editorial:hover {
-  transform: translateY(-6px);
-  border-color: rgba(200, 155, 60, 0.55);
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Luxury Shimmer Sweep on Flagship CTAs */
-.btn-gold-sheen {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.btn-gold-sheen::after {
-  content: "";
-  position: absolute;
-  inset: -40% auto -40% -65%;
-  width: 48%;
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 100%
-  );
-  transform: skewX(-20deg) translateX(0);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.btn-gold-sheen:hover::after {
-  transform: skewX(-20deg) translateX(380%);
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 /* Primary Sovereign Navy Button */
 .btn-navy {
-  background-color: #0C1B3A;
+  background-color: #0F2040;
   color: #FFFFFF;
-  border: 1px solid rgba(200, 155, 60, 0.42);
-  box-shadow: inset 0 1px 0 rgba(232, 200, 114, 0.18), 0 6px 18px -6px rgba(6, 14, 31, 0.35);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.25s ease;
+  border: 1px solid #0F2040;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .btn-navy:hover {
-  background-color: #152952;
-  border-color: #E8C872;
-  box-shadow: inset 0 1px 0 rgba(232, 200, 114, 0.26), 0 12px 26px -8px rgba(6, 14, 31, 0.45);
+  background-color: #182F59;
+  border-color: #182F59;
 }
 
 .btn-navy:active {
-  background-color: #060E1F;
-  transform: scale(0.97);
+  background-color: #0A1628;
 }
 
-/* Flagship Brushed Sovereign Gold Button */
+/* Solid Burnished Gold Accent Button */
 .btn-gold {
-  background: linear-gradient(135deg, #DFB85C 0%, #C89B3C 55%, #A67B22 100%);
-  color: #060E1F;
-  border: 1px solid rgba(232, 200, 114, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px -6px rgba(169, 126, 36, 0.42);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.2s ease,
-    box-shadow 0.25s ease;
+  background-color: #B88928;
+  color: #0A1628;
+  border: 1px solid #B88928;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .btn-gold:hover {
-  filter: brightness(1.04);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 14px 30px -6px rgba(200, 155, 60, 0.55);
+  background-color: #9E731D;
+  border-color: #9E731D;
+  color: #FFFFFF;
 }
 
 .btn-gold:active {
-  filter: brightness(0.96);
-  transform: scale(0.97);
+  background-color: #8A6518;
 }
 
 /* Thin Custom Select Scrollbar */
@@ -214,12 +131,12 @@
 }
 
 .custom-select-scroll::-webkit-scrollbar-track {
-  background: #F8F7F4;
+  background: #F9F8F5;
 }
 
 .custom-select-scroll::-webkit-scrollbar-thumb {
-  background: #C89B3C;
-  border-radius: 9999px;
+  background: #B88928;
+  border-radius: 3px;
 }
 
 @keyframes marquee-scroll {
@@ -245,21 +162,6 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll 25s linear infinite;
-}
-
-@keyframes phrase-slide-in {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-phrase-in {
-  animation: phrase-slide-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes top-progress {
@@ -295,16 +197,7 @@
 
   .animate-marquee,
   .animate-logo-marquee,
-  .animate-phrase-in,
   .animate-top-progress {
     animation: none !important;
-  }
-
-  .btn-gold-sheen::after {
-    display: none;
-  }
-
-  .card-editorial:hover {
-    transform: none;
   }
 }

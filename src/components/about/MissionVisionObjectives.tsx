@@ -1,4 +1,3 @@
-import { Compass, Eye, Target } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import {
   ABOUT_MISSION_STATEMENT,
@@ -8,121 +7,79 @@ import {
 
 export function MissionVisionObjectives() {
   return (
-    <section className="border-b border-[#E3E0D8] bg-[#F8F7F4] py-16 sm:py-20">
+    <section className="border-b border-[#DDDAD2] bg-[#F9F8F5] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="max-w-3xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-              INSTITUTIONAL CHARTER
-            </span>
-            <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0A162E] sm:text-3xl">
-              Our Mission, Vision &amp; Core Objectives
-            </h2>
-            <p className="mt-2 text-sm text-[#3D4B63] sm:text-base">
-              Guided since 2007 by one practical promise: every learner who
-              steps into our coding lab leaves measurably stronger than when
-              they arrived.
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Executive Split Cards: White Mission w/ Gold Hairline + Deep Sovereign Navy Vision w/ Champagne Gold */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <Reveal delayMs={40}>
-            <article className="card-editorial flex h-full flex-col justify-between overflow-hidden rounded-2xl">
-              <div
-                className="h-[3px] w-full bg-gradient-to-r from-[#DFB85C] via-[#C89B3C] to-[#A67B22]"
-                aria-hidden="true"
-              />
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9D7AD] bg-[#FBF6E9] text-[#C89B3C]">
-                      <Target className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#7D5B14]">
-                        OUR MISSION
-                      </span>
-                      <h3 className="font-heading text-xl font-bold text-[#0A162E]">
-                        Skill-First Transformation
-                      </h3>
-                    </div>
-                  </div>
-                  <p className="mt-4 text-base leading-relaxed text-[#3D4B63]">
-                    {ABOUT_MISSION_STATEMENT}
-                  </p>
-                </div>
-                <p className="mt-6 border-t border-[#F1EFEA] pt-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0C1B3A]">
-                  PRACTICAL LABS · COMMUNICATION · PLACEMENT READINESS
-                </p>
-              </div>
-            </article>
-          </Reveal>
-
-          <Reveal delayMs={80}>
-            <article className="bg-sovereign-band flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#C89B3C]/35 text-white shadow-dark-card">
-              <div
-                className="gold-hairline-top h-[2px] w-full"
-                aria-hidden="true"
-              />
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C89B3C]/45 bg-[#0C1B3A] text-[#E8C872]">
-                      <Eye className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#E8C872]">
-                        OUR VISION
-                      </span>
-                      <h3 className="font-heading text-xl font-bold text-white">
-                        Pune&apos;s Trusted Engineering Launchpad
-                      </h3>
-                    </div>
-                  </div>
-                  <p className="mt-4 text-base leading-relaxed text-slate-200">
-                    {ABOUT_VISION_STATEMENT}
-                  </p>
-                </div>
-                <p className="mt-6 border-t border-[#C89B3C]/20 pt-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#E8C872]">
-                  19+ YEARS IN PRADHIKARAN, NIGDI, PUNE
-                </p>
-              </div>
-            </article>
-          </Reveal>
-        </div>
-
-        {/* 6-Point Core Objectives Grid with Gold Monospace Indices */}
-        <div className="mt-10">
-          <div className="flex items-center gap-2">
-            <Compass className="h-4 w-4 text-[#C89B3C]" />
-            <h3 className="font-heading text-lg font-bold text-[#0A162E]">
-              Six Core Institutional Objectives
-            </h3>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          {/* Sticky Left Editorial Heading */}
+          <div className="lg:sticky lg:top-24 lg:col-span-4">
+            <Reveal>
+              <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+                01 / INSTITUTIONAL CHARTER
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0D172A] sm:text-3xl">
+                Mission, Vision &amp; Core Objectives
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#334155] sm:text-base">
+                Guided since 2007 by a straightforward promise: every student who
+                puts in the lab hours leaves noticeably sharper than the day
+                they walked in.
+              </p>
+            </Reveal>
           </div>
 
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_OBJECTIVES.map((obj, idx) => (
-              <Reveal key={obj.code} delayMs={(idx % 3) * 50}>
-                <div className="card-editorial h-full rounded-2xl p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md border border-[#E9D7AD] bg-[#FBF6E9] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#7D5B14]">
-                      0{idx + 1}
+          {/* Right Editorial Prose + Hairline-Separated Objectives */}
+          <div className="space-y-10 lg:col-span-8">
+            <div className="grid gap-6 border-b border-[#DDDAD2] pb-10 sm:grid-cols-2">
+              <div className="border-l-2 border-[#B88928] bg-white p-6">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9E731D]">
+                  Our Mission
+                </p>
+                <h3 className="mt-1.5 font-heading text-lg font-bold text-[#0D172A]">
+                  Skill-First Technical Training
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#334155]">
+                  {ABOUT_MISSION_STATEMENT}
+                </p>
+              </div>
+
+              <div className="border border-[#23334F] bg-[#0A1628] p-6 text-white">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5C36E]">
+                  Our Vision
+                </p>
+                <h3 className="mt-1.5 font-heading text-lg font-bold text-white">
+                  Pune&apos;s Dependable Engineering Launchpad
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  {ABOUT_VISION_STATEMENT}
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-heading text-lg font-bold text-[#0D172A]">
+                Six Practical Objectives
+              </h3>
+              <div className="mt-4 divide-y divide-[#DDDAD2] border-y border-[#DDDAD2] bg-white px-5 sm:px-6">
+                {CORE_OBJECTIVES.map((obj, idx) => (
+                  <div
+                    key={obj.code}
+                    className="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline"
+                  >
+                    <span className="font-mono text-xs font-bold text-[#B88928] sm:col-span-2">
+                      0{idx + 1} / {obj.code}
                     </span>
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-                      {obj.code}
-                    </span>
+                    <div className="sm:col-span-10">
+                      <h4 className="font-heading text-base font-bold text-[#0D172A]">
+                        {obj.title}
+                      </h4>
+                      <p className="mt-1 text-sm leading-relaxed text-[#334155]">
+                        {obj.description}
+                      </p>
+                    </div>
                   </div>
-                  <h4 className="mt-3 font-heading text-base font-bold text-[#0A162E]">
-                    {obj.title}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-[#3D4B63]">
-                    {obj.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

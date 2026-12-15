@@ -1,4 +1,3 @@
-import { CheckCircle2 } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 
 interface ComparisonRow {
@@ -17,15 +16,15 @@ const COMPARISON_ROWS: ComparisonRow[] = [
   },
   {
     parameter: "Typical Duration",
-    foundation: "6 – 8 Weeks",
-    fullStack: "12 – 16 Weeks",
-    fastTrack: "8 – 10 Weeks (Intensive)",
+    foundation: "6 - 8 Weeks",
+    fullStack: "12 - 16 Weeks",
+    fastTrack: "8 - 10 Weeks (Intensive)",
   },
   {
     parameter: "Live Capstone Projects",
     foundation: "2 Guided Console & DB Builds",
-    fullStack: "3 – 5 Production Portfolio Builds",
-    fastTrack: "2 Domain-Focused Deployments",
+    fullStack: "3 - 5 Portfolio Applications",
+    fastTrack: "2 Domain-Focused Builds",
   },
   {
     parameter: "Communication Workshops",
@@ -49,75 +48,72 @@ const COMPARISON_ROWS: ComparisonRow[] = [
 
 export function TrackComparison() {
   return (
-    <section className="border-b border-[#E3E0D8] bg-white py-16 sm:py-20">
+    <section className="border-b border-[#DDDAD2] bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-3xl">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#7D5B14]">
-              TRACK COMPARISON MATRIX
-            </span>
-            <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0A162E] sm:text-3xl">
+            <p className="border-l-2 border-[#B88928] pl-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
+              04 / PATHWAY COMPARISON
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0D172A] sm:text-3xl">
               Compare Our Three Learning Pathways
             </h2>
-            <p className="mt-2 text-sm text-[#3D4B63] sm:text-base">
-              Pick the pacing and depth that aligns with your semester schedule,
-              skill baseline, and placement timeline.
+            <p className="mt-2 text-sm text-[#334155] sm:text-base">
+              Match the pacing and depth to your college semester, current skill
+              level, and target interview timeline.
             </p>
           </div>
         </Reveal>
 
-        <Reveal delayMs={60}>
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#E3E0D8] bg-white shadow-card">
+        <Reveal delayMs={40}>
+          <div className="mt-8 overflow-x-auto rounded-md border border-[#DDDAD2] bg-white">
             <table className="w-full min-w-[680px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#C89B3C]/30 bg-[#060E1F] text-white">
-                  <th className="px-6 py-5 font-mono text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <tr className="border-b border-[#23334F] bg-[#0A1628] text-white">
+                  <th className="px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
                     Program Dimension
                   </th>
-                  <th className="px-6 py-5 font-heading text-base font-bold">
+                  <th className="px-6 py-4 font-heading text-base font-bold">
                     Foundation Track
-                    <span className="mt-0.5 block font-mono text-[11px] font-normal text-[#E8C872]">
+                    <span className="mt-0.5 block font-mono text-[11px] font-normal text-[#E5C36E]">
                       Logic + Database
                     </span>
                   </th>
-                  <th className="border-t-[3px] border-t-[#C89B3C] bg-[#0C1B3A] px-6 py-5 font-heading text-base font-bold text-white">
-                    <span className="mb-1.5 inline-block rounded-full border border-[#C89B3C]/60 bg-[#FBF6E9] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#7D5B14]">
-                      Most Popular
+                  <th className="border-t-[3px] border-t-[#B88928] bg-[#0F2040] px-6 py-4 font-heading text-base font-bold text-white">
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#E5C36E]">
+                      Most Chosen
                     </span>
-                    <span className="block text-[#E8C872]">
+                    <span className="mt-0.5 block text-white">
                       Full-Stack Career Track
                     </span>
-                    <span className="mt-0.5 block font-mono text-[11px] font-normal text-slate-200">
+                    <span className="mt-0.5 block font-mono text-[11px] font-normal text-slate-300">
                       Core + Framework + Project
                     </span>
                   </th>
-                  <th className="px-6 py-5 font-heading text-base font-bold">
+                  <th className="px-6 py-4 font-heading text-base font-bold">
                     Fast-Track Upskilling
-                    <span className="mt-0.5 block font-mono text-[11px] font-normal text-[#E8C872]">
+                    <span className="mt-0.5 block font-mono text-[11px] font-normal text-[#E5C36E]">
                       Pros &amp; Final-Year
                     </span>
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3E0D8] text-sm">
+              <tbody className="divide-y divide-[#DDDAD2] text-sm">
                 {COMPARISON_ROWS.map((row) => (
                   <tr
                     key={row.parameter}
-                    className="transition-colors hover:bg-[#F8F7F4]"
+                    className="transition-colors hover:bg-[#F9F8F5]"
                   >
-                    <td className="px-6 py-4 font-heading font-semibold text-[#0A162E]">
+                    <td className="px-6 py-4 font-heading font-semibold text-[#0D172A]">
                       {row.parameter}
                     </td>
-                    <td className="px-6 py-4 text-[#3D4B63]">
+                    <td className="px-6 py-4 text-[#334155]">
                       {row.foundation}
                     </td>
-                    <td className="border-x border-[#E9D7AD]/60 bg-[#FBF6E9]/55 px-6 py-4 font-semibold text-[#0C1B3A]">
-                      <span className="inline-flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C89B3C]" />
-                        <span>{row.fullStack}</span>
-                      </span>
+                    <td className="border-x border-[#DDDAD2] bg-[#F9F8F5] px-6 py-4 font-semibold text-[#0D172A]">
+                      {row.fullStack}
                     </td>
-                    <td className="px-6 py-4 text-[#3D4B63]">
+                    <td className="px-6 py-4 text-[#334155]">
                       {row.fastTrack}
                     </td>
                   </tr>

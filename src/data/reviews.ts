@@ -13,7 +13,7 @@ export const reviews: StudentReview[] = [
     course: "OOPs & Enterprise Java",
     placedAt: "Software Engineer at TCS",
     quote:
-      "The dry-run sessions and Spring Boot architecture labs built real clarity. Mock interviews helped me clear my technical rounds confidently.",
+      "Dry-run tracing and Spring Boot lab sessions cleared my fundamentals. Mock interviews helped me stay calm in technical rounds.",
   },
   {
     id: "rev-2",
@@ -21,15 +21,15 @@ export const reviews: StudentReview[] = [
     course: "Python & BI Analytics Suite",
     placedAt: "BI Analyst at Infosys",
     quote:
-      "From Pandas cleaning to Power BI DAX models, every topic was taught with practical business cases instead of rote slides.",
+      "From Pandas data cleaning to Power BI DAX models, every topic was taught with practical business datasets instead of slide theory.",
   },
   {
     id: "rev-3",
     name: "Rohan Patil",
     course: "Full-Stack Web Development",
-    placedAt: "Frontend Developer at Persistent Systems",
+    placedAt: "Frontend Developer at Persistent",
     quote:
-      "Building React projects from scratch alongside communication coaching gave me the exact edge hiring managers look for.",
+      "Building React projects from scratch alongside weekly communication sessions gave me the practical proof interviewers asked for.",
   },
   {
     id: "rev-4",
@@ -37,7 +37,7 @@ export const reviews: StudentReview[] = [
     course: "Logic Building with C++",
     placedAt: "Associate Developer at Capgemini",
     quote:
-      "Before joining Skylark in Nigdi, pointers and loops felt intimidating. Today I write clean, structured code in every assessment.",
+      "Before joining Skylark in Nigdi, pointers and nested loops felt difficult. Now I write clean code in timed coding tests.",
   },
   {
     id: "rev-5",
@@ -45,7 +45,7 @@ export const reviews: StudentReview[] = [
     course: "Database Mastery with MySQL CLI",
     placedAt: "Database Analyst at Cognizant",
     quote:
-      "Practicing everything directly on the MySQL CLI and reading EXPLAIN query plans made database interviews effortless.",
+      "Practicing everything directly on the MySQL CLI and reading EXPLAIN query plans made database technical rounds straightforward.",
   },
   {
     id: "rev-6",
@@ -53,15 +53,15 @@ export const reviews: StudentReview[] = [
     course: "Frontend Engineering with Angular",
     placedAt: "UI Engineer at Wipro",
     quote:
-      "The RxJS and reactive forms modules mirror actual enterprise codebases. My domain internship certificate stood out on my resume.",
+      "The RxJS and reactive forms modules matched actual enterprise codebases. My domain internship certificate stood out on my resume.",
   },
   {
     id: "rev-7",
     name: "Siddharth Pawar",
     course: "Android App Development",
-    placedAt: "Mobile App Developer at Persistent Systems",
+    placedAt: "Mobile Developer at Persistent",
     quote:
-      "My trainers reviewed every screen and API call personally. The industry exposure here is unmatched in Pimpri-Chinchwad.",
+      "Trainers reviewed every screen and Retrofit API call personally. The lab discipline here is hard to find elsewhere in PCMC.",
   },
   {
     id: "rev-8",
@@ -69,6 +69,6 @@ export const reviews: StudentReview[] = [
     course: "OOPs & Enterprise Java",
     placedAt: "Java Developer at Infosys",
     quote:
-      "Weekly communication practice and structured OOP assignments turned my campus placement fear into a confirmed MNC offer.",
+      "Weekly speaking practice and structured OOP assignments turned my placement nervousness into a confirmed offer.",
   },
 ];
